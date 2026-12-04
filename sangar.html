@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>پرۆژە تەکنەلۆژیاکان | پلاتفۆرمی بڵاوکردنەوەی پرۆژە ئەلیکترۆنییەکان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#070b18; --bg-2:#0d1430;
+  --card:rgba(255,255,255,0.07); --card-border:rgba(255,255,255,0.12);
+  --text:#f7f9ff; --muted:#aeb8d8;
+  --primary:#6c5ce7; --secondary:#00d2ff; --accent:#ff4ecd;
+  --gradient:linear-gradient(135deg,#6c5ce7 0%,#00d2ff 50%,#ff4ecd 100%);
+  --gold:linear-gradient(135deg,#ffd700,#ff9500);
+  --shadow:0 24px 70px rgba(0,0,0,0.35);
+  --radius:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+  font-family:'Noto Kufi Arabic',Tahoma,sans-serif;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(108,92,231,0.25),transparent 35%),
+    radial-gradient(circle at 85% 10%,rgba(0,210,255,0.18),transparent 30%),
+    radial-gradient(circle at 50% 100%,rgba(255,78,205,0.16),transparent 40%),
+    var(--bg);
+  color:var(--text); overflow-x:hidden; min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1180px,92%);margin:0 auto}
+
+/* ===== Top Winner Banner ===== */
+.top-member-bar{
+  position:fixed;top:0;left:0;right:0;
+  background:var(--gold);color:#000;
+  z-index:1000;padding:10px 20px;
+  text-align:center;font-weight:800;font-size:.9rem;
+  box-shadow:0 4px 20px rgba(255,215,0,.5);
+  display:none;
+}
+.top-member-bar.show{display:block}
+.top-member-bar .name{
+  color:#fff;background:rgba(0,0,0,.35);
+  padding:2px 10px;border-radius:999px;margin:0 4px;
+}
+body.has-top-banner .navbar{top:44px}
+body.has-top-banner .hero{padding-top:200px}
+body.has-top-banner .nav-links{top:116px!important}
+
+/* ===== Navbar ===== */
+.navbar{position:fixed;inset:0 0 auto 0;z-index:900;padding:16px 0;transition:.35s}
+.navbar.scrolled{background:rgba(7,11,24,0.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08);padding:10px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
+.logo-mark{width:42px;height:42px;border-radius:14px;background:var(--gradient);display:grid;place-items:center;box-shadow:0 10px 30px rgba(108,92,231,.35);font-size:1.2rem}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none;color:var(--muted);font-size:.94rem}
+.nav-links a{transition:.25s;position:relative}
+.nav-links a:hover{color:#fff}
+.nav-links a::after{content:"";position:absolute;bottom:-7px;right:0;width:0;height:2px;background:var(--gradient);border-radius:99px;transition:.3s}
+.nav-links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.92rem;border:1px solid transparent;cursor:pointer;transition:.3s;font-family:inherit}
+.btn-primary{background:var(--gradient);color:#fff;box-shadow:0 12px 35px rgba(108,92,231,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 45px rgba(0,210,255,.28)}
+.btn-outline{background:rgba(255,255,255,.04);border-color:var(--card-border);color:#fff}
+.btn-outline:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.btn-sm{padding:8px 14px;font-size:.82rem}
+.nav-auth{display:flex;align-items:center;gap:10px}
+.user-chip{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--card-border)}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:var(--gradient);display:grid;place-items:center;font-weight:800;font-size:.9rem;color:#fff;position:relative}
+.user-avatar.winner{background:var(--gold);box-shadow:0 0 15px rgba(255,215,0,.6)}
+.user-name{font-size:.85rem;font-weight:700}
+.user-points{font-size:.7rem;color:#ffd700;margin-right:4px;font-weight:800}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--card-border);background:rgba(255,255,255,.06);color:#fff;font-size:1.4rem;cursor:pointer}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:150px 0 60px;overflow:hidden;text-align:center}
+.orb{position:absolute;border-radius:50%;filter:blur(10px);opacity:.55;animation:float 8s ease-in-out infinite;pointer-events:none}
+.orb.one{width:340px;height:340px;background:radial-gradient(circle,rgba(108,92,231,.7),transparent 65%);top:40px;right:-100px}
+.orb.two{width:280px;height:280px;background:radial-gradient(circle,rgba(0,210,255,.55),transparent 65%);bottom:20px;left:-80px;animation-delay:-2s}
+.orb.three{width:200px;height:200px;background:radial-gradient(circle,rgba(255,78,205,.45),transparent 65%);top:40%;left:45%;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-22px) scale(1.05)}}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#dce4ff;font-size:.82rem;margin-bottom:22px;backdrop-filter:blur(10px)}
+.badge span{width:8px;height:8px;border-radius:50%;background:#2bff88;box-shadow:0 0 15px #2bff88}
+.hero h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.25;font-weight:800;letter-spacing:-1.5px;margin-bottom:22px;position:relative;z-index:2}
+.gradient-text{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold-text{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.05rem;line-height:2;max-width:620px;margin:0 auto 32px;position:relative;z-index:2}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:44px;position:relative;z-index:2}
+.hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:44px;position:relative;z-index:2}
+.hero-stat strong{display:block;font-size:1.8rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stat span{color:var(--muted);font-size:.85rem}
+
+/* ===== Leaderboard ===== */
+.leaderboard{
+  background:linear-gradient(160deg,rgba(255,215,0,0.1),rgba(255,149,0,0.04));
+  border:1px solid rgba(255,215,0,0.35);
+  border-radius:20px;padding:18px 24px;
+  margin-bottom:24px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  backdrop-filter:blur(14px);
+  box-shadow:0 10px 30px rgba(255,215,0,.08);
+}
+.leaderboard .medal{font-size:2.4rem;line-height:1}
+.leaderboard .info{flex:1;min-width:220px}
+.lb-title{font-size:.78rem;color:#ffd700;font-weight:800;margin-bottom:4px;letter-spacing:.5px}
+.lb-name{font-size:1.15rem;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lb-points{font-size:.8rem;color:var(--muted);margin-top:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lb-points b{color:#ffd700;font-size:.95rem}
+.lb-points span{background:rgba(255,255,255,.06);padding:2px 8px;border-radius:6px;font-size:.75rem}
+.progress-bar{width:100%;height:8px;background:rgba(255,255,255,.1);border-radius:999px;margin-top:10px;overflow:hidden}
+.progress-fill{height:100%;background:var(--gold);border-radius:999px;transition:width .5s}
+.prize-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:var(--gold);color:#000;font-size:.7rem;font-weight:800;animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 15px rgba(255,215,0,.5)}50%{box-shadow:0 0 30px rgba(255,215,0,.9)}}
+
+/* ===== Section head ===== */
+section{padding:70px 0;position:relative}
+.section-head{text-align:center;max-width:700px;margin:0 auto 40px}
+.section-head .kicker{color:#8ea0ff;font-size:.85rem;font-weight:700;margin-bottom:10px;display:inline-block}
+.section-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:12px;letter-spacing:-.8px}
+.section-head p{color:var(--muted);line-height:1.9;font-size:.95rem}
+
+/* ===== Filter bar ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:34px}
+.filter{padding:10px 20px;border-radius:999px;border:1px solid var(--card-border);background:rgba(255,255,255,.04);color:var(--muted);font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:.25s}
+.filter:hover{background:rgba(255,255,255,.08);color:#fff}
+.filter.active{background:var(--gradient);color:#fff;border-color:transparent;box-shadow:0 8px 24px rgba(108,92,231,.4)}
+.search{flex:1;min-width:200px;max-width:320px;padding:11px 18px;border-radius:999px;border:1px solid var(--card-border);background:rgba(255,255,255,.05);color:#fff;font-family:inherit;font-size:.9rem;outline:none;transition:.25s}
+.search:focus{border-color:rgba(0,210,255,.6);box-shadow:0 0 0 4px rgba(0,210,255,.08)}
+.search::placeholder{color:var(--muted)}
+
+/* ===== Projects grid ===== */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.project-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;backdrop-filter:blur(14px);transition:.35s;display:flex;flex-direction:column;position:relative}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(108,92,231,.45);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.project-img{aspect-ratio:16/10;position:relative;overflow:hidden;background:#0d1430;cursor:pointer}
+.project-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.project-card:hover .project-img img{transform:scale(1.06)}
+.project-cat-badge{position:absolute;top:12px;right:12px;padding:6px 12px;border-radius:999px;background:rgba(7,11,24,.8);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);font-size:.72rem;font-weight:700;color:#fff}
+.project-del{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:10px;background:rgba(255,78,78,.9);border:none;color:#fff;font-size:1rem;cursor:pointer;display:grid;place-items:center;opacity:0;transform:scale(.85);transition:.25s;backdrop-filter:blur(10px);z-index:3}
+.project-card:hover .project-del{opacity:1;transform:scale(1)}
+.project-del:hover{background:#ff3b3b}
+.project-code-tag{position:absolute;bottom:12px;left:12px;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.65);border:1px solid rgba(0,210,255,.4);font-size:.7rem;font-weight:700;color:#7ee3ff;backdrop-filter:blur(10px);display:flex;align-items:center;gap:5px}
+.project-body{padding:20px 20px 0;display:flex;flex-direction:column;gap:10px;flex:1;cursor:pointer}
+.project-body h3{font-size:1.08rem;line-height:1.5;font-weight:700}
+.project-body p{color:var(--muted);font-size:.86rem;line-height:1.8;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.project-meta{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid rgba(255,255,255,.06);font-size:.78rem;color:var(--muted)}
+.author-mini{display:flex;align-items:center;gap:8px}
+.author-avatar-sm{width:26px;height:26px;border-radius:50%;background:var(--gradient);display:grid;place-items:center;font-weight:800;font-size:.7rem;color:#fff}
+.project-actions{display:flex;gap:8px;padding:12px 20px 16px;border-top:1px solid rgba(255,255,255,.06)}
+.action-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--card-border);color:var(--muted);cursor:pointer;font-family:inherit;font-size:.8rem;font-weight:600;transition:.25s}
+.action-btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+.like-btn:hover{background:rgba(255,78,205,.12);color:#ff4ecd;border-color:rgba(255,78,205,.4)}
+.like-btn.liked{background:rgba(255,78,205,.22);color:#ff4ecd;border-color:rgba(255,78,205,.55)}
+.like-btn.liked .heart{animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
+.comment-btn:hover{background:rgba(0,210,255,.12);color:#00d2ff;border-color:rgba(0,210,255,.4)}
+
+/* Empty state */
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state .big{font-size:3rem;margin-bottom:12px;opacity:.6}
+.empty-state h3{color:#fff;font-size:1.2rem;margin-bottom:8px}
+
+/* ===== Modals ===== */
+.modal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,6,18,.75);backdrop-filter:blur(8px);opacity:0;transition:.25s}
+.modal.open{display:flex;opacity:1}
+.modal-card{width:100%;max-width:460px;background:linear-gradient(160deg,rgba(20,28,58,0.98),rgba(13,20,48,0.98));border:1px solid var(--card-border);border-radius:24px;padding:32px 28px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(20px) scale(.97);transition:.3s;max-height:92vh;overflow-y:auto}
+.modal.open .modal-card{transform:translateY(0) scale(1)}
+.modal-card.wide{max-width:820px}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:24px}
+.modal-head h2{font-size:1.35rem;letter-spacing:-.5px}
+.modal-head p{color:var(--muted);font-size:.82rem;margin-top:6px;line-height:1.6}
+.modal-close{width:36px;height:36px;border-radius:10px;border:1px solid var(--card-border);background:rgba(255,255,255,.05);color:#fff;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:.2s}
+.modal-close:hover{background:rgba(255,255,255,.12)}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;margin-bottom:8px;font-size:.85rem;color:#dfe6ff;font-weight:600}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;font-family:inherit;font-size:.92rem;outline:none;transition:.25s}
+.form-group select option{background:#0d1430;color:#fff}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:rgba(0,210,255,.6);box-shadow:0 0 0 4px rgba(0,210,255,.08)}
+.form-group textarea{min-height:100px;resize:vertical}
+.form-group textarea.code-input{font-family:'JetBrains Mono',monospace;font-size:.85rem;min-height:160px;line-height:1.6;direction:ltr;text-align:left;background:rgba(0,0,0,.35)}
+.form-hint{color:var(--muted);font-size:.75rem;display:block;margin-top:6px;line-height:1.6}
+.file-drop{padding:22px;border:2px dashed rgba(255,255,255,.15);border-radius:14px;text-align:center;cursor:pointer;transition:.25s;color:var(--muted);font-size:.85rem}
+.file-drop:hover{border-color:rgba(108,92,231,.5);background:rgba(108,92,231,.05)}
+.file-drop.has-file{border-color:rgba(43,255,136,.5);background:rgba(43,255,136,.05);color:#a8ffd0}
+.file-drop input{display:none}
+.preview-img{width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-top:10px}
+.modal-switch{text-align:center;margin-top:16px;font-size:.85rem;color:var(--muted)}
+.modal-switch a{color:#00d2ff;font-weight:700;cursor:pointer}
+.modal-switch a:hover{text-decoration:underline}
+.form-msg{font-size:.82rem;padding:10px 14px;border-radius:10px;margin-bottom:14px;display:none;line-height:1.6}
+.form-msg.error{display:block;background:rgba(255,78,78,.12);color:#ffb3b3;border:1px solid rgba(255,78,78,.25)}
+.form-msg.success{display:block;background:rgba(43,255,136,.12);color:#a8ffd0;border:1px solid rgba(43,255,136,.25)}
+.qr-display{display:flex;justify-content:center;padding:20px;background:#fff;border-radius:16px;margin-bottom:18px}
+.qr-display canvas,.qr-display img{display:block}
+.qr-instructions{color:var(--muted);font-size:.8rem;line-height:1.9;text-align:center;margin-bottom:18px}
+.qr-instructions b{color:#00d2ff}
+.verify-link-row{display:flex;gap:8px;margin-bottom:16px}
+.verify-link-input{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#7ee3ff;font-family:'JetBrains Mono',monospace;font-size:.7rem;direction:ltr;text-align:left;outline:none;cursor:text;text-overflow:ellipsis}
+.verify-divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font-size:.78rem}
+.verify-divider::before,.verify-divider::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
+
+/* ===== Project detail ===== */
+.detail-hero{border-radius:18px;overflow:hidden;aspect-ratio:16/8;background:#0d1430;margin-bottom:22px;border:1px solid var(--card-border)}
+.detail-hero img{width:100%;height:100%;object-fit:cover}
+.detail-title{font-size:1.6rem;font-weight:800;line-height:1.4;margin-bottom:12px;letter-spacing:-.5px}
+.detail-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:20px;color:var(--muted);font-size:.85rem}
+.detail-chip{padding:5px 12px;border-radius:999px;background:rgba(108,92,231,.15);border:1px solid rgba(108,92,231,.35);color:#c7bdff;font-weight:700;font-size:.76rem}
+.detail-desc{color:#dfe6ff;line-height:2;font-size:.95rem;margin-bottom:26px;white-space:pre-wrap}
+.detail-section-title{display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:800;margin-bottom:14px;color:#fff}
+.detail-section-title .dot{width:8px;height:8px;border-radius:50%;background:var(--gradient);box-shadow:0 0 12px rgba(108,92,231,.8)}
+.detail-actions{display:flex;gap:10px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.08)}
+
+/* Code block */
+.code-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid #d6d9de;background:#ffffff;margin-bottom:10px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.code-head{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#f3f4f6;border-bottom:1px solid #e3e5e8}
+.code-head-left{display:flex;align-items:center;gap:10px}
+.code-dots{display:flex;gap:5px}
+.code-dots span{width:11px;height:11px;border-radius:50%}
+.code-dots span:nth-child(1){background:#ff5f57}
+.code-dots span:nth-child(2){background:#febc2e}
+.code-dots span:nth-child(3){background:#28c840}
+.code-lang{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#00979C;font-weight:700;padding:3px 9px;border-radius:6px;background:#e6f6f7}
+.copy-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s}
+.copy-btn:hover{background:#c8e6c9;transform:translateY(-1px)}
+.copy-btn.copied{background:#c8e6c9;border-color:#66bb6a;color:#1b5e20}
+.code-body{max-height:440px;overflow:auto;padding:18px 20px;background:#ffffff}
+.code-body pre{margin:0;font-family:'JetBrains Mono','Courier New',monospace;font-size:.85rem;line-height:1.75;color:#434F54;direction:ltr;text-align:left;white-space:pre;tab-size:2}
+.code-empty{color:#95A5A6;font-size:.88rem;padding:20px;font-style:italic;background:#ffffff}
+.tok-comment{color:#95A5A6;font-style:italic}
+.tok-string{color:#005C5F}
+.tok-preproc{color:#728E00;font-weight:600}
+.tok-header{color:#005C5F}
+.tok-keyword{color:#D35400;font-weight:600}
+.tok-type{color:#00979C;font-weight:600}
+.tok-constant{color:#00979C;font-weight:600}
+.tok-number{color:#8A7B52}
+.tok-function{color:#D35400}
+.code-body::-webkit-scrollbar{width:10px;height:10px}
+.code-body::-webkit-scrollbar-track{background:#f3f4f6}
+.code-body::-webkit-scrollbar-thumb{background:#c5c9cf;border-radius:6px}
+
+/* ===== Comments ===== */
+.comments-section{margin-top:26px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08)}
+.comments-section h3{font-size:1.05rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.comments-section h3 .count{background:rgba(0,210,255,.15);color:#00d2ff;padding:2px 10px;border-radius:999px;font-size:.8rem}
+.comment-list{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;max-height:340px;overflow-y:auto;padding-right:4px}
+.comment-list::-webkit-scrollbar{width:6px}
+.comment-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:999px}
+.comment-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 16px}
+.comment-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.comment-avatar{width:28px;height:28px;border-radius:50%;background:var(--gradient);display:grid;place-items:center;font-weight:800;font-size:.72rem;color:#fff;flex-shrink:0}
+.comment-author{font-size:.82rem;font-weight:700}
+.comment-date{font-size:.72rem;color:var(--muted);margin-right:auto}
+.comment-text{font-size:.86rem;line-height:1.7;color:#dfe6ff;white-space:pre-wrap;word-break:break-word}
+.no-comments{text-align:center;color:var(--muted);font-size:.85rem;padding:20px;background:rgba(255,255,255,.03);border-radius:14px;margin-bottom:14px}
+.comment-form{display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px}
+.comment-form textarea{width:100%;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;font-family:inherit;font-size:.88rem;outline:none;min-height:70px;resize:vertical}
+.comment-form textarea:focus{border-color:rgba(0,210,255,.6);box-shadow:0 0 0 4px rgba(0,210,255,.08)}
+.comment-form button{align-self:flex-end;padding:10px 22px;border-radius:12px;border:none;background:var(--gradient);color:#fff;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer;transition:.25s}
+.comment-form button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(108,92,231,.35)}
+.comment-login-msg{text-align:center;padding:16px;background:rgba(108,92,231,.1);border:1px solid rgba(108,92,231,.25);border-radius:14px;color:#c7bdff;font-size:.85rem}
+.comment-login-msg a{color:#00d2ff;font-weight:700;cursor:pointer;text-decoration:underline}
+
+/* ===== Toast ===== */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:3000;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{padding:14px 20px;border-radius:14px;background:rgba(20,28,58,0.98);border:1px solid var(--card-border);color:#fff;font-size:.88rem;font-weight:600;box-shadow:0 20px 50px rgba(0,0,0,.4);transform:translateX(120%);transition:.35s cubic-bezier(.22,1,.36,1);max-width:340px;line-height:1.5;backdrop-filter:blur(10px)}
+.toast.show{transform:translateX(0)}
+.toast.success{border-color:rgba(43,255,136,.4)}
+.toast.error{border-color:rgba(255,78,78,.4)}
+.toast.gold{border-color:rgba(255,215,0,.6);background:linear-gradient(135deg,rgba(255,215,0,.15),rgba(255,149,0,.1))}
+
+/* ===== Footer ===== */
+footer{padding:34px 0 24px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:.86rem;margin-top:40px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-links{display:flex;gap:20px}
+.footer-links a:hover{color:#fff}
+
+@media (max-width:980px){
+  .nav-links{position:fixed;top:72px;right:4%;left:4%;flex-direction:column;align-items:stretch;gap:0;background:rgba(7,11,24,.96);border:1px solid var(--card-border);border-radius:20px;padding:12px;backdrop-filter:blur(20px);transform:translateY(-20px);opacity:0;pointer-events:none;transition:.3s}
+  .nav-links.open{transform:translateY(0);opacity:1;pointer-events:auto}
+  .nav-links a{display:block;padding:13px 14px;border-radius:10px}
+  .nav-links a::after{display:none}
+  .menu-btn{display:block}
+}
+@media (max-width:620px){
+  .hero{padding-top:120px}
+  body.has-top-banner .hero{padding-top:170px}
+  .hero-stats{gap:24px}
+  .hero-stat strong{font-size:1.4rem}
+  .modal{padding:10px}
+  .modal-card{padding:24px 20px}
+  .modal-card.wide{max-width:100%}
+  .detail-title{font-size:1.25rem}
+  .toast-container{right:12px;left:12px;bottom:12px}
+  .toast{max-width:none}
+  .leaderboard{padding:14px 16px}
+  .lb-name{font-size:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Top Winner Banner ===== -->
+<div class="top-member-bar" id="topMemberBar">
+  🏆 <span id="topMemberText"></span>
+</div>
+
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo"><div class="logo-mark">⚡</div><span>تێک‌هەب</span></a>
+    <nav><ul class="nav-links" id="navLinks">
+      <li><a href="#home">سەرەتا</a></li>
+      <li><a href="#projects">پرۆژەکان</a></li>
+      <li><a href="#how">چۆنیەتی</a></li>
+    </ul></nav>
+    <div class="nav-auth" id="navAuth"></div>
+    <button class="menu-btn" id="menuBtn" aria-label="مێنیو">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+  <div class="container">
+    <div class="badge"><span></span> پلاتفۆرمی هاوبەشی پرۆژە ئەلیکترۆنییەکان</div>
+    <h1>پرۆژەکەت <span class="gradient-text">بڵاوبکەرەوە</span><br />و <span class="gold-text">دیاری</span> بەدەست بهێنە</h1>
+    <p>ئەکاونت دروست بکە، پرۆژە بڵاوبکەرەوە، لایک و کۆمێنت کۆبکەرەوە — کە گەیشتیتە ١٠٠ خاڵ، دیاریەکە دەگریت! 🎁</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="heroSignupBtn">دروستکردنی ئەکاونت</button>
+      <button class="btn btn-outline" id="heroAddBtn">بڵاوکردنەوەی پرۆژە</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong id="statProjects">0</strong><span>پرۆژە بڵاوکراوە</span></div>
+      <div class="hero-stat"><strong id="statUsers">0</strong><span>ئەندام</span></div>
+      <div class="hero-stat"><strong>105</strong><span>پرۆژەی ئامادە</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">پرۆژەکان</span>
+      <h2>پرۆژە <span class="gradient-text">بڵاوکراوەکان</span></h2>
+      <p>کلیک لە هەر پرۆژەیەک بکە بۆ بینینی وەسف و کۆدەکەی. لایک بکە و کۆمێنت بنووسە!</p>
+    </div>
+
+    <div class="leaderboard" id="leaderboard"></div>
+
+    <div class="filter-bar">
+      <button class="filter active" data-cat="all">هەموو</button>
+      <button class="filter" data-cat="electronic">ئەلیکترۆنی</button>
+      <button class="filter" data-cat="arduino">ئاردوینۆ</button>
+      <button class="filter" data-cat="raspberry">ڕاسپبێری پای</button>
+      <button class="filter" data-cat="microcontroller">مایکرۆکۆنترۆڵەر</button>
+      <input type="text" class="search" id="searchInput" placeholder="گەڕان بە ناو..." />
+    </div>
+    <div class="projects-grid" id="projectsGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div class="big">🔌</div><h3>هێشتا هیچ پرۆژەیەک نییە</h3>
+      <p>یەکەم کەس بە بڵاوکردنەوەی پرۆژەکەت بە!</p>
+      <button class="btn btn-primary" id="emptyAddBtn" style="margin-top:16px">زیادکردنی پرۆژە</button>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">چۆن کار دەکات</span>
+      <h2>چوار هەنگاو بۆ <span class="gold-text">دیاری</span></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+      <div style="padding:28px;border-radius:var(--radius);background:var(--card);border:1px solid var(--card-border);backdrop-filter:blur(14px)">
+        <div style="font-size:1.8rem;margin-bottom:14px">📷</div>
+        <h3 style="margin-bottom:10px;font-size:1rem">١. ئەکاونت بە کیوئاڕ</h3>
+        <p style="color:var(--muted);font-size:.85rem;line-height:1.9">فۆرمەکە پڕبکەرەوە و کیوئاڕەکە بسکانە.</p>
+      </div>
+      <div style="padding:28px;border-radius:var(--radius);background:var(--card);border:1px solid var(--card-border);backdrop-filter:blur(14px)">
+        <div style="font-size:1.8rem;margin-bottom:14px">📸</div>
+        <h3 style="margin-bottom:10px;font-size:1rem">٢. پرۆژە بڵاوبکەرەوە</h3>
+        <p style="color:var(--muted);font-size:.85rem;line-height:1.9">هەر پرۆژەیەک = <b style="color:#ffd700">١٠ خاڵ</b> بۆت.</p>
+      </div>
+      <div style="padding:28px;border-radius:var(--radius);background:var(--card);border:1px solid var(--card-border);backdrop-filter:blur(14px)">
+        <div style="font-size:1.8rem;margin-bottom:14px">❤️</div>
+        <h3 style="margin-bottom:10px;font-size:1rem">٣. لایک و کۆمێنت</h3>
+        <p style="color:var(--muted);font-size:.85rem;line-height:1.9">پرۆژەیەک بگاتە <b style="color:#ffd700">٥٠٠ لایک</b> = ١٠٠ خاڵی بۆ خاوەنەکە.</p>
+      </div>
+      <div style="padding:28px;border-radius:var(--radius);background:var(--card);border:1px solid rgba(255,215,0,.4);backdrop-filter:blur(14px)">
+        <div style="font-size:1.8rem;margin-bottom:14px">🏆</div>
+        <h3 style="margin-bottom:10px;font-size:1rem">٤. دیاری بەدەست بهێنە</h3>
+        <p style="color:var(--muted);font-size:.85rem;line-height:1.9">کە گەیشتیتە <b style="color:#ffd700">١٠٠ خاڵ</b>، ناوت لە سەرەوەی پەڕە دەنووسرێت و دیاری دەگریت!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2025 تێک‌هەب — پلاتفۆرمی پرۆژە ئەلیکترۆنییەکان.</div>
+    <div class="footer-links">
+      <a href="#home">سەرەتا</a><a href="#projects">پرۆژەکان</a><a href="#how">چۆنیەتی</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Signup ===== -->
+<div class="modal" id="signupModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><h2>دروستکردنی ئەکاونت</h2><p>فۆرمەکە پڕبکەرەوە — پاشان کیوئاڕێک دەردەکەوێت بۆ سکانکردن.</p></div>
+      <button class="modal-close" data-close="signupModal">✕</button>
+    </div>
+    <div class="form-msg" id="signupMsg"></div>
+    <form id="signupForm">
+      <div class="form-group"><label for="suName">ناوی بەکارهێنەر</label><input type="text" id="suName" placeholder="بۆ نموونە: Ahmed" required /></div>
+      <div class="form-group"><label for="suPhone">ژمارەی واتساپ (بە کۆدی وڵات)</label><input type="tel" id="suPhone" placeholder="+9647501234567" required /><small class="form-hint">بۆ نموونە: +964 750 123 4567</small></div>
+      <div class="form-group"><label for="suPass">وشەی نهێنی</label><input type="password" id="suPass" placeholder="لانیکەم ٤ پیت" required minlength="4" /></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px">دروستکردنی کیوئاڕ</button>
+    </form>
+    <div class="modal-switch">ئەکاونتت هەیە؟ <a data-open="loginModal" data-close-current="signupModal">بچۆ ژوورەوە</a></div>
+  </div>
+</div>
+
+<!-- ===== QR Modal ===== -->
+<div class="modal" id="qrModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><h2>📷 کیوئاڕەکە بسکانە</h2><p>بە کامێرای مۆبایلەکەت کیوئاڕەکە بسکانە — ئەکاونتەکەت یەکسەر دەکرێتەوە.</p></div>
+      <button class="modal-close" data-close="qrModal">✕</button>
+    </div>
+    <div class="qr-display" id="qrContainer"></div>
+    <p class="qr-instructions"><b>١.</b> کامێرا یان ئەپی واتساپ بکەرەوە<br><b>٢.</b> کیوئاڕەکە لە بەرامبەر کامێرا دابنێ<br><b>٣.</b> لینکەکە کلیک بکە — ئەکاونتەکەت چالاک دەبێت</p>
+    <div class="verify-divider">یان</div>
+    <div class="verify-link-row">
+      <input type="text" id="qrLinkInput" class="verify-link-input" readonly />
+      <button type="button" class="btn btn-outline btn-sm" id="qrCopyBtn" title="کۆپی">📋</button>
+    </div>
+    <button type="button" class="btn btn-primary" id="qrOpenBtn" style="width:100%;margin-top:12px">🔗 کردنەوەی لینک لەم ئامێرە</button>
+  </div>
+</div>
+
+<!-- ===== Login ===== -->
+<div class="modal" id="loginModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><h2>چوونەژوورەوە</h2><p>بە ناوی بەکارهێنەر یان ژمارەی واتساپ بچۆ ژوورەوە.</p></div>
+      <button class="modal-close" data-close="loginModal">✕</button>
+    </div>
+    <div class="form-msg" id="loginMsg"></div>
+    <form id="loginForm">
+      <div class="form-group"><label for="liName">ناوی بەکارهێنەر یان ژمارەی واتساپ</label><input type="text" id="liName" placeholder="ناو یان ژمارەی واتساپ" required /></div>
+      <div class="form-group"><label for="liPass">وشەی نهێنی</label><input type="password" id="liPass" placeholder="وشەی نهێنی" required /></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px">چوونەژوورەوە</button>
+    </form>
+    <div class="modal-switch">ئەکاونتت نییە؟ <a data-open="signupModal" data-close-current="loginModal">دروستکردنی ئەکاونت</a></div>
+  </div>
+</div>
+
+<!-- ===== Add Project ===== -->
+<div class="modal" id="projectModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><h2>زیادکردنی پرۆژە</h2><p>هەر پرۆژەیەک = <b style="color:#ffd700">+١٠ خاڵ</b> بۆت</p></div>
+      <button class="modal-close" data-close="projectModal">✕</button>
+    </div>
+    <div class="form-msg" id="projectMsg"></div>
+    <form id="projectForm">
+      <div class="form-group"><label for="prTitle">ناونیشانی پرۆژە</label><input type="text" id="prTitle" placeholder="بۆ نموونە: ئۆتۆماتیکی ئاودێری بە ئاردوینۆ" required /></div>
+      <div class="form-group"><label for="prCategory">پۆلێن</label>
+        <select id="prCategory" required>
+          <option value="">هەڵبژێرە...</option>
+          <option value="electronic">ئەلیکترۆنی</option>
+          <option value="arduino">ئاردوینۆ</option>
+          <option value="raspberry">ڕاسپبێری پای</option>
+          <option value="microcontroller">مایکرۆکۆنترۆڵەر</option>
+        </select>
+      </div>
+      <div class="form-group"><label for="prDesc">وەسف</label><textarea id="prDesc" placeholder="دەربارەی پرۆژەکەت بنووسە..." required></textarea></div>
+      <div class="form-group"><label>وێنەی پرۆژە</label>
+        <label class="file-drop" id="fileDrop">
+          <input type="file" id="prImage" accept="image/*" />
+          <span id="fileDropText">📷 کلیک بکە یان وێنە ڕابکێشە بۆ ئەپلۆدکردن</span>
+          <img id="previewImg" class="preview-img" style="display:none" />
+        </label>
+      </div>
+      <div class="form-group"><label for="prCode">کۆدی پرۆژە</label><textarea id="prCode" class="code-input" placeholder="// کۆدەکەت لێرە دابنێ..."></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px">بڵاوکردنەوەی پرۆژە (+١٠ خاڵ)</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Detail Modal ===== -->
+<div class="modal" id="detailModal">
+  <div class="modal-card wide">
+    <div class="modal-head"><div><h2>وردەکاری پرۆژە</h2></div><button class="modal-close" data-close="detailModal">✕</button></div>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+/* ============ SVG ============ */
+function svgUrl(svg){ return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
+const SVG_ARDUINO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a6b3a"/><stop offset="1" stop-color="#053d22"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/><rect x="70" y="90" width="460" height="220" rx="16" fill="#0d8b4a"/><rect x="215" y="160" width="170" height="80" rx="8" fill="#1a1a1a"/><text x="300" y="210" fill="#4ade80" font-family="monospace" font-size="22" text-anchor="middle">ARDUINO</text></svg>';
+const SVG_RASPBERRY = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a0a2a"/><stop offset="1" stop-color="#1a0518"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/><rect x="70" y="90" width="460" height="220" rx="16" fill="#c72e6b"/><text x="300" y="210" fill="#ffb3d1" font-family="monospace" font-size="22" text-anchor="middle">RASPBERRY PI</text></svg>';
+const SVG_ELECTRONIC = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1e3a"/><stop offset="1" stop-color="#061225"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/><circle cx="150" cy="180" r="55" fill="#1e40af" stroke="#3b82f6" stroke-width="6"/><circle cx="150" cy="180" r="22" fill="#0a1e3a"/><rect x="280" y="120" width="90" height="120" rx="8" fill="#1a1a1a"/><text x="325" y="188" fill="#60a5fa" font-family="monospace" font-size="18" text-anchor="middle">IC</text></svg>';
+const SVG_MICRO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a0a2e"/><stop offset="1" stop-color="#0a0418"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/><rect x="170" y="120" width="260" height="160" rx="14" fill="#2d1b4e" stroke="#6c5ce7" stroke-width="4"/><text x="300" y="210" fill="#a78bfa" font-family="monospace" font-size="22" text-anchor="middle">MCU</text></svg>';
+const CATEGORY_SVG = { arduino: svgUrl(SVG_ARDUINO), raspberry: svgUrl(SVG_RASPBERRY), electronic: svgUrl(SVG_ELECTRONIC), microcontroller: svgUrl(SVG_MICRO) };
+const CATEGORY_LABEL = { all:'هەموو', electronic:'ئەلیکترۆنی', arduino:'ئاردوینۆ', raspberry:'ڕاسپبێری پای', microcontroller:'مایکرۆکۆنترۆڵەر' };
+
+/* ============ 105 Projects ============ */
+const DEFAULT_PROJECTS = [
+/* ARDUINO (35) */
+{id:'p1',title:'ئۆتۆماتیکی ئاودێری بە ئاردوینۆ',description:'سیستەمێکی ئاودێری ئۆتۆماتیک بە هەستەوەری شێ کە کاتێک شێی خاک کەم دەبێتەوە پۆمپەکە کار دەکات.',category:'arduino',image:CATEGORY_SVG.arduino,author:'ئەحمەد',date:Date.now()-86400000*60,code:'#include <Wire.h>\nconst int sensorPin = A0;\nconst int pumpPin = 7;\nconst int threshold = 400;\nvoid setup() {\n  pinMode(pumpPin, OUTPUT);\n  Serial.begin(9600);\n}\nvoid loop() {\n  int moisture = analogRead(sensorPin);\n  if (moisture < threshold) {\n    digitalWrite(pumpPin, HIGH);\n    delay(3000);\n    digitalWrite(pumpPin, LOW);\n  }\n  delay(2000);\n}'},
+{id:'p2',title:'چرای LED بە هەستەوەری جووڵە',description:'چرایەک کە بە هەستەوەری PIR کار دەکات و کاتێک جووڵە دەبینێت چراکە هەڵدەکات.',category:'arduino',image:CATEGORY_SVG.arduino,author:'سارا',date:Date.now()-86400000*59,code:'const int pirPin = 2;\nconst int ledPin = 13;\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  pinMode(pirPin, INPUT);\n  Serial.begin(9600);\n}\nvoid loop() {\n  if (digitalRead(pirPin) == HIGH) {\n    digitalWrite(ledPin, HIGH);\n    Serial.println("Motion!");\n  } else {\n    digitalWrite(ledPin, LOW);\n  }\n}'},
+{id:'p3',title:'پێوانەی مەودا بە HC-SR04',description:'پێوانەی مەودا بە هەستەوەری ئەڵتراسۆنیک کە مەودای شتەکان بە سانتیمەتر پیشان دەدات.',category:'arduino',image:CATEGORY_SVG.arduino,author:'کاروان',date:Date.now()-86400000*58,code:'const int trigPin = 9;\nconst int echoPin = 10;\nvoid setup() {\n  pinMode(trigPin, OUTPUT);\n  pinMode(echoPin, INPUT);\n  Serial.begin(9600);\n}\nvoid loop() {\n  digitalWrite(trigPin, LOW);\n  delayMicroseconds(2);\n  digitalWrite(trigPin, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trigPin, LOW);\n  long duration = pulseIn(echoPin, HIGH);\n  long distance = duration * 0.034 / 2;\n  Serial.print("Distance: ");\n  Serial.println(distance);\n  delay(500);\n}'},
+{id:'p4',title:'سیستەمی ئاگادارکردنەوەی گاز',description:'سیستەمێک کە گازی مێتان یان LPG دەدۆزێتەوە و ئاگاداری دەدات بە بزوێنەر.',category:'arduino',image:CATEGORY_SVG.arduino,author:'دلێر',date:Date.now()-86400000*57,code:'const int gasPin = A0;\nconst int buzzerPin = 8;\nint threshold = 300;\nvoid setup() {\n  pinMode(buzzerPin, OUTPUT);\n  Serial.begin(9600);\n}\nvoid loop() {\n  int gas = analogRead(gasPin);\n  if (gas > threshold) {\n    digitalWrite(buzzerPin, HIGH);\n  } else {\n    digitalWrite(buzzerPin, LOW);\n  }\n  delay(200);\n}'},
+{id:'p5',title:'کۆنترۆڵی پلەی گەرمی بە DHT11',description:'پێوانەی پلەی گەرمی و شێ بە هەستەوەری DHT11 و پیشاندانی لەسەر مۆنیتەر.',category:'arduino',image:CATEGORY_SVG.arduino,author:'ئارام',date:Date.now()-86400000*56,code:'#include <DHT.h>\n#define DHTPIN 2\n#define DHTTYPE DHT11\nDHT dht(DHTPIN, DHTTYPE);\nvoid setup() {\n  Serial.begin(9600);\n  dht.begin();\n}\nvoid loop() {\n  float h = dht.readHumidity();\n  float t = dht.readTemperature();\n  Serial.print(t);\n  Serial.print(" C, ");\n  Serial.print(h);\n  Serial.println(" %");\n  delay(2000);\n}'},
+{id:'p6',title:'پێوانەی شێی خاک',description:'پێوانەی شێی خاک بۆ ڕوەکەکان بە هەستەوەری شێ.',category:'arduino',image:CATEGORY_SVG.arduino,author:'هێرۆ',date:Date.now()-86400000*55,code:'const int soilPin = A0;\nconst int ledPin = 13;\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\nvoid loop() {\n  int val = analogRead(soilPin);\n  Serial.println(val);\n  digitalWrite(ledPin, val < 400 ? HIGH : LOW);\n  delay(1000);\n}'},
+{id:'p7',title:'سیستەمی ئاودێری بە تایمەر',description:'سیستەمێکی ئاودێری کە هەر ١٢ کاتژمێر جارێک بە خۆکاری ئاو دەدات بە ڕوەکەکان.',category:'arduino',image:CATEGORY_SVG.arduino,author:'بەیان',date:Date.now()-86400000*54,code:'const int pumpPin = 7;\nunsigned long lastWater = 0;\nconst unsigned long interval = 12UL * 3600UL * 1000UL;\nvoid setup() { pinMode(pumpPin, OUTPUT); }\nvoid loop() {\n  if (millis() - lastWater > interval) {\n    digitalWrite(pumpPin, HIGH);\n    delay(5000);\n    digitalWrite(pumpPin, LOW);\n    lastWater = millis();\n  }\n}'},
+{id:'p8',title:'ئاگادارکردنەوەی دووکەڵ',description:'سیستەمی ئاگادارکردنەوەی دووکەڵ بە هەستەوەری MQ-2 بۆ ئاگر.',category:'arduino',image:CATEGORY_SVG.arduino,author:'شیلان',date:Date.now()-86400000*53,code:'const int smokePin = A0;\nconst int buzzerPin = 8;\nvoid setup() {\n  pinMode(buzzerPin, OUTPUT);\n  Serial.begin(9600);\n}\nvoid loop() {\n  int smoke = analogRead(smokePin);\n  if (smoke > 400) tone(buzzerPin, 1000);\n  else noTone(buzzerPin);\n  delay(100);\n}'},
+{id:'p9',title:'هەستەوەری باران',description:'هەستەوەری باران کە دەیزانێت باران دەبارێت و ئاگاداری دەدات.',category:'arduino',image:CATEGORY_SVG.arduino,author:'ئازاد',date:Date.now()-86400000*52,code:'const int rainPin = A0;\nconst int ledPin = 13;\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\nvoid loop() {\n  int rain = analogRead(rainPin);\n  digitalWrite(ledPin, rain < 500 ? HIGH : LOW);\n  delay(500);\n}'},
+{id:'p10',title:'کۆنترۆڵی دەرگا بە سێرڤۆ',description:'دەرگایەکی ئۆتۆماتیک کە بە سێرڤۆ مۆتۆر دەکرێتەوە و دادەخرێت.',category:'arduino',image:CATEGORY_SVG.arduino,author:'ڕێبەر',date:Date.now()-86400000*51,code:'#include <Servo.h>\nServo door;\nconst int buttonPin = 2;\nvoid setup() {\n  door.attach(9);\n  pinMode(buttonPin, INPUT_PULLUP);\n  door.write(0);\n}\nvoid loop() {\n  if (digitalRead(buttonPin) == LOW) {\n    door.write(90);\n    delay(3000);\n    door.write(0);\n  }\n}'},
+{id:'p11',title:'پێوانەی فشاری هەوا',description:'پێوانەی فشاری هەوا بە BMP180 بۆ وێستگەی کەشوهەوا.',category:'arduino',image:CATEGORY_SVG.arduino,author:'نەرمین',date:Date.now()-86400000*50,code:'#include <Wire.h>\n#include <Adafruit_BMP085.h>\nAdafruit_BMP085 bmp;\nvoid setup() {\n  Serial.begin(9600);\n  bmp.begin();\n}\nvoid loop() {\n  Serial.print("T: ");\n  Serial.print(bmp.readTemperature());\n  Serial.print(" C, P: ");\n  Serial.print(bmp.readPressure());\n  Serial.println(" Pa");\n  delay(2000);\n}'},
+{id:'p12',title:'چرای ڕەنگی RGB',description:'چرایەکی RGB کە ڕەنگەکان دەگۆڕێت بە پۆتێنشیۆمەتەر.',category:'arduino',image:CATEGORY_SVG.arduino,author:'زانا',date:Date.now()-86400000*49,code:'const int rPin = 9, gPin = 10, bPin = 11;\nvoid setup() {\n  pinMode(rPin, OUTPUT);\n  pinMode(gPin, OUTPUT);\n  pinMode(bPin, OUTPUT);\n}\nvoid loop() {\n  analogWrite(rPin, 255);\n  delay(500);\n  analogWrite(rPin, 0);\n  analogWrite(gPin, 255);\n  delay(500);\n  analogWrite(gPin, 0);\n  analogWrite(bPin, 255);\n  delay(500);\n  analogWrite(bPin, 0);\n}'},
+{id:'p13',title:'سیستەمی ئەمنیاتی ماڵ',description:'سیستەمی ئەمنیاتی ماڵ بە PIR و بزوێنەر بۆ ئاگادارکردنەوە.',category:'arduino',image:CATEGORY_SVG.arduino,author:'سیروان',date:Date.now()-86400000*48,code:'const int pir = 2, buzzer = 8, led = 13;\nvoid setup() {\n  pinMode(pir, INPUT);\n  pinMode(buzzer, OUTPUT);\n  pinMode(led, OUTPUT);\n}\nvoid loop() {\n  if (digitalRead(pir)) {\n    tone(buzzer, 1000);\n    digitalWrite(led, HIGH);\n    delay(2000);\n  } else {\n    noTone(buzzer);\n    digitalWrite(led, LOW);\n  }\n}'},
+{id:'p14',title:'کۆنترۆڵی پەنکەر بە پلەی گەرمی',description:'سیستەمێک کە پەنکەر کار پێدەکات کاتێک پلەی گەرمی بەرز دەبێتەوە.',category:'arduino',image:CATEGORY_SVG.arduino,author:'هاوبەر',date:Date.now()-86400000*47,code:'#include <DHT.h>\n#define DHTPIN 2\nDHT dht(DHTPIN, DHT11);\nconst int fanPin = 9;\nvoid setup() {\n  dht.begin();\n  pinMode(fanPin, OUTPUT);\n}\nvoid loop() {\n  float t = dht.readTemperature();\n  digitalWrite(fanPin, t > 30 ? HIGH : LOW);\n  delay(2000);\n}'},
+{id:'p15',title:'پێوانەی خێرایی بە IR',description:'پێوانەی خێرایی بە هەستەوەری IR بۆ شتە جووڵاوەکان.',category:'arduino',image:CATEGORY_SVG.arduino,author:'ئاکام',date:Date.now()-86400000*46,code:'const int irPin = 2;\nvolatile int count = 0;\nunsigned long lastTime = 0;\nvoid countPulse() { count++; }\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(irPin, INPUT);\n  attachInterrupt(digitalPinToInterrupt(irPin), countPulse, RISING);\n}\nvoid loop() {\n  if (millis() - lastTime > 1000) {\n    Serial.println(count);\n    count = 0;\n    lastTime = millis();\n  }\n}'},
+{id:'p16',title:'سیستەمی پارکینگ',description:'سیستەمی پارکینگ کە بە HC-SR04 شوێنی بەتاڵ دەدۆزێتەوە.',category:'arduino',image:CATEGORY_SVG.arduino,author:'لاڤا',date:Date.now()-86400000*45,code:'const int trig = 9, echo = 10, ledR = 7, ledG = 8;\nvoid setup() {\n  pinMode(trig, OUTPUT);\n  pinMode(echo, INPUT);\n  pinMode(ledR, OUTPUT);\n  pinMode(ledG, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(trig, LOW); delayMicroseconds(2);\n  digitalWrite(trig, HIGH); delayMicroseconds(10);\n  digitalWrite(trig, LOW);\n  long d = pulseIn(echo, HIGH) * 0.034 / 2;\n  digitalWrite(ledR, d < 20);\n  digitalWrite(ledG, d >= 20);\n  delay(200);\n}'},
+{id:'p17',title:'یاری سادەی LED',description:'یاری سادە کە بە دوگمە LED دەکات و خاڵ کۆدەکاتەوە.',category:'arduino',image:CATEGORY_SVG.arduino,author:'سەردار',date:Date.now()-86400000*44,code:'const int leds[] = {2,3,4,5};\nconst int btn = 6;\nint score = 0;\nvoid setup() {\n  Serial.begin(9600);\n  for (int i = 0; i < 4; i++) pinMode(leds[i], OUTPUT);\n  pinMode(btn, INPUT_PULLUP);\n}\nvoid loop() {\n  int target = random(0, 4);\n  digitalWrite(leds[target], HIGH);\n  unsigned long s = millis();\n  while (millis() - s < 2000) {\n    if (digitalRead(btn) == LOW) {\n      if (target == 0) score++;\n      break;\n    }\n  }\n  digitalWrite(leds[target], LOW);\n}'},
+{id:'p18',title:'پێوانەی مەودا بە لێزەر',description:'پێوانەی مەودا بە لێزەر و هەستەوەری LDR.',category:'arduino',image:CATEGORY_SVG.arduino,author:'ژیان',date:Date.now()-86400000*43,code:'const int ldrPin = A0;\nvoid setup() { Serial.begin(9600); }\nvoid loop() {\n  Serial.println(analogRead(ldrPin));\n  delay(500);\n}'},
+{id:'p19',title:'سیستەمی ئاودێری زیرەک',description:'سیستەمی ئاودێری کە شێ و پلەی گەرمی دەپێوێت و بڕیار دەدات.',category:'arduino',image:CATEGORY_SVG.arduino,author:'هەڵمەت',date:Date.now()-86400000*42,code:'#include <DHT.h>\n#define DHTPIN 2\nDHT dht(DHTPIN, DHT11);\nconst int soil = A0, pump = 7;\nvoid setup() {\n  dht.begin();\n  pinMode(pump, OUTPUT);\n}\nvoid loop() {\n  int s = analogRead(soil);\n  float t = dht.readTemperature();\n  if (s < 400 && t < 35) {\n    digitalWrite(pump, HIGH);\n    delay(3000);\n    digitalWrite(pump, LOW);\n  }\n  delay(5000);\n}'},
+{id:'p20',title:'کۆنترۆڵی ماڵ بە Bluetooth',description:'کۆنترۆڵی چراکانی ماڵ بە مۆبایل لە ڕێگەی Bluetooth HC-05.',category:'arduino',image:CATEGORY_SVG.arduino,author:'ئاوات',date:Date.now()-86400000*41,code:'#include <SoftwareSerial.h>\nSoftwareSerial bt(10, 11);\nconst int l1 = 7, l2 = 8;\nvoid setup() {\n  bt.begin(9600);\n  pinMode(l1, OUTPUT);\n  pinMode(l2, OUTPUT);\n}\nvoid loop() {\n  if (bt.available()) {\n    char c = bt.read();\n    if (c == 65) digitalWrite(l1, !digitalRead(l1));\n    if (c == 66) digitalWrite(l2, !digitalRead(l2));\n  }\n}'},
+{id:'p21',title:'ئاگادارکردنەوەی بوومەلەرزە',description:'ئاگادارکردنەوەی بوومەلەرزە بە هەستەوەری لەرزین SW-420.',category:'arduino',image:CATEGORY_SVG.arduino,author:'پەرێز',date:Date.now()-86400000*40,code:'const int shake = 2, buzzer = 8, led = 13;\nvoid setup() {\n  pinMode(shake, INPUT);\n  pinMode(buzzer, OUTPUT);\n  pinMode(led, OUTPUT);\n}\nvoid loop() {\n  if (digitalRead(shake)) {\n    tone(buzzer, 1000);\n    digitalWrite(led, HIGH);\n    delay(1000);\n    noTone(buzzer);\n    digitalWrite(led, LOW);\n  }\n}'},
+{id:'p22',title:'پێوانەی خێرایی با',description:'پێوانەی خێرایی با بە ئانیمۆمیتەر و ئاردوینۆ.',category:'arduino',image:CATEGORY_SVG.arduino,author:'کارزان',date:Date.now()-86400000*39,code:'const int pin = 2;\nvolatile int pulses = 0;\nvoid countPulse() { pulses++; }\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(pin, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(pin), countPulse, FALLING);\n}\nvoid loop() {\n  delay(1000);\n  Serial.println(pulses * 2.4);\n  pulses = 0;\n}'},
+{id:'p23',title:'کۆنترۆڵی ڕووناکی بە LDR',description:'چرایەک کە بە تاریکبوونی ژینگە خۆکارانە هەڵدەکات.',category:'arduino',image:CATEGORY_SVG.arduino,author:'شەنە',date:Date.now()-86400000*38,code:'const int ldr = A0, led = 9;\nvoid setup() { pinMode(led, OUTPUT); }\nvoid loop() {\n  digitalWrite(led, analogRead(ldr) < 300 ? HIGH : LOW);\n  delay(100);\n}'},
+{id:'p24',title:'سیستەمی پێوانەی کات',description:'کاتژمێری دیجیتاڵ بە RTC DS3231 و LCD.',category:'arduino',image:CATEGORY_SVG.arduino,author:'ڕۆژان',date:Date.now()-86400000*37,code:'#include <Wire.h>\n#include <RTClib.h>\n#include <LiquidCrystal.h>\nRTC_DS3231 rtc;\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\nvoid setup() {\n  lcd.begin(16, 2);\n  rtc.begin();\n}\nvoid loop() {\n  DateTime n = rtc.now();\n  lcd.setCursor(0, 0);\n  lcd.print(n.hour());\n  lcd.print(":");\n  lcd.print(n.minute());\n  lcd.print(":");\n  lcd.print(n.second());\n  delay(1000);\n}'},
+{id:'p25',title:'ئاگادارکردنەوەی ئاگر',description:'سیستەمی ئاگادارکردنەوەی ئاگر بە فلەیەم سێنسەر.',category:'arduino',image:CATEGORY_SVG.arduino,author:'بەرێوان',date:Date.now()-86400000*36,code:'const int flame = A0, buzzer = 8, led = 13;\nvoid setup() {\n  pinMode(buzzer, OUTPUT);\n  pinMode(led, OUTPUT);\n}\nvoid loop() {\n  if (analogRead(flame) < 300) {\n    tone(buzzer, 1000);\n    digitalWrite(led, HIGH);\n  } else {\n    noTone(buzzer);\n    digitalWrite(led, LOW);\n  }\n  delay(100);\n}'},
+{id:'p26',title:'کۆنترۆڵی مۆتۆر بە L298N',description:'کۆنترۆڵی مۆتۆری DC بە درایڤەری L298N.',category:'arduino',image:CATEGORY_SVG.arduino,author:'کاردۆ',date:Date.now()-86400000*35,code:'const int in1 = 8, in2 = 9, enA = 10;\nvoid setup() {\n  pinMode(in1, OUTPUT);\n  pinMode(in2, OUTPUT);\n  pinMode(enA, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(in1, HIGH);\n  digitalWrite(in2, LOW);\n  analogWrite(enA, 200);\n  delay(2000);\n  digitalWrite(in1, LOW);\n  digitalWrite(in2, HIGH);\n  delay(2000);\n}'},
+{id:'p27',title:'پێوانەی شلەی ئاو',description:'پێوانەی ئاستی ئاو لە تانکەر بە هەستەوەری ئاو.',category:'arduino',image:CATEGORY_SVG.arduino,author:'ئازاد',date:Date.now()-86400000*34,code:'const int water = A0, ledL = 7, ledH = 8;\nvoid setup() {\n  pinMode(ledL, OUTPUT);\n  pinMode(ledH, OUTPUT);\n}\nvoid loop() {\n  int lv = analogRead(water);\n  digitalWrite(ledL, lv < 300);\n  digitalWrite(ledH, lv > 700);\n  delay(500);\n}'},
+{id:'p28',title:'سیستەمی دەرگای ئۆتۆماتیک',description:'دەرگای ئۆتۆماتیک کە بە هەستەوەری جووڵە دەکرێتەوە.',category:'arduino',image:CATEGORY_SVG.arduino,author:'ڕێبین',date:Date.now()-86400000*33,code:'#include <Servo.h>\nServo door;\nconst int pir = 2;\nvoid setup() {\n  door.attach(9);\n  pinMode(pir, INPUT);\n  door.write(0);\n}\nvoid loop() {\n  if (digitalRead(pir)) {\n    door.write(90);\n    delay(3000);\n    door.write(0);\n    delay(1000);\n  }\n}'},
+{id:'p29',title:'پێوانەی مەودا بە مۆبایل',description:'پێوانەی مەودا کە ئەنجامەکان بۆ مۆبایل دەنێرێت بە Bluetooth.',category:'arduino',image:CATEGORY_SVG.arduino,author:'هێمن',date:Date.now()-86400000*32,code:'#include <SoftwareSerial.h>\nSoftwareSerial bt(10, 11);\nconst int trig = 9, echo = 8;\nvoid setup() {\n  bt.begin(9600);\n  pinMode(trig, OUTPUT);\n  pinMode(echo, INPUT);\n}\nvoid loop() {\n  digitalWrite(trig, LOW); delayMicroseconds(2);\n  digitalWrite(trig, HIGH); delayMicroseconds(10);\n  digitalWrite(trig, LOW);\n  long d = pulseIn(echo, HIGH) * 0.034 / 2;\n  bt.println(d);\n  delay(500);\n}'},
+{id:'p30',title:'سیستەمی ئاودێری بە وایفای',description:'سیستەمی ئاودێری کە لە ڕێگەی ESP8266 ئاگاداری دەدات.',category:'arduino',image:CATEGORY_SVG.arduino,author:'سامان',date:Date.now()-86400000*31,code:'#include <ESP8266WiFi.h>\nconst char* ssid = "YOUR_WIFI";\nconst char* password = "YOUR_PASS";\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.begin(ssid, password);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n}\nvoid loop() {\n  if (analogRead(A0) < 400) Serial.println("Need water!");\n  delay(10000);\n}'},
+{id:'p31',title:'کۆنترۆڵی LED بە پۆتێنشیۆمەتەر',description:'کۆنترۆڵی ڕووناکی LED بە پۆتێنشیۆمەتەر.',category:'arduino',image:CATEGORY_SVG.arduino,author:'هەوراز',date:Date.now()-86400000*30,code:'const int pot = A0, led = 9;\nvoid setup() { pinMode(led, OUTPUT); }\nvoid loop() {\n  int v = analogRead(pot);\n  analogWrite(led, map(v, 0, 1023, 0, 255));\n  delay(50);\n}'},
+{id:'p32',title:'پێوانەی دەنگی ژینگە',description:'پێوانەی دەنگی ژینگە بە هەستەوەری دەنگ.',category:'arduino',image:CATEGORY_SVG.arduino,author:'پشکۆ',date:Date.now()-86400000*29,code:'const int sound = A0, led = 13;\nvoid setup() {\n  pinMode(led, OUTPUT);\n  Serial.begin(9600);\n}\nvoid loop() {\n  int v = analogRead(sound);\n  Serial.println(v);\n  digitalWrite(led, v > 500);\n  delay(100);\n}'},
+{id:'p33',title:'سیستەمی ئاگادارکردنەوەی پێشێلکاری',description:'سیستەمی ئاگادارکردنەوەی پێشێلکاری بە PIR و بزوێنەر.',category:'arduino',image:CATEGORY_SVG.arduino,author:'بێخال',date:Date.now()-86400000*28,code:'const int pir = 2, buzzer = 8;\nvoid setup() {\n  pinMode(pir, INPUT);\n  pinMode(buzzer, OUTPUT);\n}\nvoid loop() {\n  if (digitalRead(pir)) {\n    for (int i = 0; i < 3; i++) {\n      tone(buzzer, 1000); delay(500);\n      noTone(buzzer); delay(500);\n    }\n  }\n}'},
+{id:'p34',title:'کۆنترۆڵی پەنکەر بە PWM',description:'کۆنترۆڵی خێرایی پەنکەر بە PWM.',category:'arduino',image:CATEGORY_SVG.arduino,author:'بەختیار',date:Date.now()-86400000*27,code:'const int fan = 9, pot = A0;\nvoid setup() { pinMode(fan, OUTPUT); }\nvoid loop() {\n  int v = analogRead(pot);\n  analogWrite(fan, map(v, 0, 1023, 0, 255));\n  delay(50);\n}'},
+{id:'p35',title:'پێوانەی کێشی شتەکان',description:'پێوانەی کێشی شتەکان بە Load Cell و HX711.',category:'arduino',image:CATEGORY_SVG.arduino,author:'ئارین',date:Date.now()-86400000*26,code:'#include "HX711.h"\nHX711 scale;\nvoid setup() {\n  Serial.begin(9600);\n  scale.begin(2, 3);\n  scale.set_scale(2280.f);\n  scale.tare();\n}\nvoid loop() {\n  Serial.print(scale.get_units(10));\n  Serial.println(" g");\n  delay(500);\n}'},
+/* RASPBERRY PI (25) */
+{id:'p36',title:'سێرڤەری ماڵەوە بە ڕاسپبێری پای',description:'دروستکردنی سێرڤەری ماڵەوە بە Flask بۆ هەڵگرتنی فایل و میدیای ناوخۆیی.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'سارا',date:Date.now()-86400000*25,code:'from flask import Flask, render_template\nimport os\napp = Flask(__name__)\n@app.route("/")\ndef home():\n    files = os.listdir("/home/pi/shared")\n    return render_template("index.html", files=files)\n@app.route("/health")\ndef health():\n    return {"status": "ok"}\nif __name__ == "__main__":\n    app.run(host="0.0.0.0", port=5000)'},
+{id:'p37',title:'کامێرای ئەمنیاتی بە Pi',description:'کامێرای ئەمنیاتی کە وێنە دەگرێت و بە وێب پیشان دەدات.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'ئارام',date:Date.now()-86400000*24,code:'from picamera import PiCamera\nfrom time import sleep\ncamera = PiCamera()\ncamera.resolution = (1024, 768)\ncamera.start_preview()\nsleep(2)\ncamera.capture("/home/pi/image.jpg")\ncamera.stop_preview()\nprint("Photo captured!")'},
+{id:'p38',title:'ناسینەوەی ڕووخسار بە OpenCV',description:'سیستەمی ناسینەوەی ڕووخسار بە OpenCV و کامێرای Pi.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'کاروان',date:Date.now()-86400000*23,code:'import cv2\nface_cascade = cv2.CascadeClassifier("haarcascade_frontalface_default.xml")\ncap = cv2.VideoCapture(0)\nwhile True:\n    ret, frame = cap.read()\n    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)\n    faces = face_cascade.detectMultiScale(gray, 1.3, 5)\n    for (x, y, w, h) in faces:\n        cv2.rectangle(frame, (x, y), (x+w, y+h), (0, 255, 0), 2)\n    cv2.imshow("Face", frame)\n    if cv2.waitKey(1) & 0xFF == ord("q"):\n        break\ncap.release()\ncv2.destroyAllWindows()'},
+{id:'p39',title:'ماڵی زیرەک بە Home Assistant',description:'ڕێکخستنی Home Assistant لەسەر ڕاسپبێری پای بۆ کۆنترۆڵی ماڵ.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'دلێر',date:Date.now()-86400000*22,code:'sudo apt update\nsudo apt install -y docker.io\nsudo docker run -d --name homeassistant --privileged --restart=unless-stopped -e TZ=Asia/Baghdad -v /home/pi/ha:/config --network=host ghcr.io/home-assistant/home-assistant:stable'},
+{id:'p40',title:'ڕادیۆی ئینتەرنێت بە Pi',description:'ڕادیۆی ئینتەرنێت بە ڕاسپبێری پای و مۆبایل.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'هێرۆ',date:Date.now()-86400000*21,code:'import vlc\nimport time\nstations = {\n    "Radio1": "http://stream.radio1.com/live",\n    "Radio2": "http://stream.radio2.com/live"\n}\nplayer = vlc.MediaPlayer()\ndef play_station(name):\n    player.set_media(vlc.Media(stations[name]))\n    player.play()\nplay_station("Radio1")\ntime.sleep(60)\nplayer.stop()'},
+{id:'p41',title:'سێرڤەری VPN بە Pi',description:'ڕێکخستنی سێرڤەری VPN بە WireGuard لەسەر ڕاسپبێری پای.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'بەیان',date:Date.now()-86400000*20,code:'sudo apt update\nsudo apt install -y wireguard\nwg genkey | tee privatekey | wg pubkey > publickey\nsudo systemctl enable wg-quick@wg0\nsudo systemctl start wg-quick@wg0'},
+{id:'p42',title:'پرۆژەی وێب کامێرا',description:'وێب کامێرا کە لە ڕێگەی وێبگەڕەوە دەبینرێت.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'شیلان',date:Date.now()-86400000*19,code:'from flask import Flask, Response\nimport cv2\napp = Flask(__name__)\ncamera = cv2.VideoCapture(0)\ndef gen_frames():\n    while True:\n        success, frame = camera.read()\n        if not success: break\n        ret, buffer = cv2.imencode(".jpg", frame)\n        yield (b"--frame\\r\\nContent-Type: image/jpeg\\r\\n\\r\\n" + buffer.tobytes() + b"\\r\\n")\n@app.route("/video")\ndef video():\n    return Response(gen_frames(), mimetype="multipart/x-mixed-replace; boundary=frame")\napp.run(host="0.0.0.0", port=5000)'},
+{id:'p43',title:'کۆنترۆڵی ماڵ بە وێب',description:'کۆنترۆڵی چراکانی ماڵ بە وێب سێرڤەر.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'ئازاد',date:Date.now()-86400000*18,code:'from flask import Flask\nimport RPi.GPIO as GPIO\napp = Flask(__name__)\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(18, GPIO.OUT)\n@app.route("/")\ndef home():\n    return f"LED: {GPIO.input(18)}"\n@app.route("/toggle")\ndef toggle():\n    GPIO.output(18, not GPIO.input(18))\n    return home()\napp.run(host="0.0.0.0", port=5000)'},
+{id:'p44',title:'سیستەمی ئاگادارکردنەوەی جووڵە',description:'ئاگادارکردنەوەی جووڵە بە PIR و کامێرا.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'ڕێبەر',date:Date.now()-86400000*17,code:'import RPi.GPIO as GPIO\nfrom picamera import PiCamera\nfrom time import sleep\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(17, GPIO.IN)\ncamera = PiCamera()\nwhile True:\n    if GPIO.input(17):\n        camera.capture("/home/pi/motion.jpg")\n        print("Motion!")\n        sleep(5)'},
+{id:'p45',title:'سێرڤەری چاپکردن',description:'سێرڤەری چاپکردن بە CUPS بۆ پرینتەری تۆڕ.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'نەرمین',date:Date.now()-86400000*16,code:'sudo apt update\nsudo apt install -y cups\nsudo usermod -a -G lpadmin pi\nsudo cupsctl --remote-any\nsudo systemctl restart cups'},
+{id:'p46',title:'ناسینەوەی دەنگ بە Pi',description:'ناسینەوەی دەنگ بە SpeechRecognition.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'زانا',date:Date.now()-86400000*15,code:'import speech_recognition as sr\nr = sr.Recognizer()\nwith sr.Microphone() as source:\n    r.adjust_for_ambient_noise(source)\n    audio = r.listen(source, timeout=5)\ntry:\n    text = r.recognize_google(audio)\n    print(text)\nexcept Exception as e:\n    print(e)'},
+{id:'p47',title:'Pi-hole بۆ بلۆککردنی ڕیکلام',description:'ڕێکخستنی Pi-hole بۆ بلۆککردنی ڕیکلام لە تۆڕ.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'سیروان',date:Date.now()-86400000*14,code:'curl -sSL https://install.pi-hole.net | bash\necho "Access http://pi.hole/admin"'},
+{id:'p48',title:'کامێرای ئۆتۆماتیکی',description:'کامێرای ئۆتۆماتیکی کە هەر ٥ خولەک جارێک وێنە دەگرێت.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'هاوبەر',date:Date.now()-86400000*13,code:'from picamera import PiCamera\nfrom time import sleep\ncamera = PiCamera()\ncamera.resolution = (1920, 1080)\nfor i in range(10):\n    camera.capture(f"/home/pi/img_{i}.jpg")\n    print(f"Captured {i}")\n    sleep(300)'},
+{id:'p49',title:'سیستەمی ئاگادارکردنەوەی ئەمنیاتی',description:'ئاگادارکردنەوەی ئەمنیاتی بە ڕاسپبێری پای و ئیمەیڵ.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'ئاکام',date:Date.now()-86400000*12,code:'import smtplib\nfrom email.mime.text import MIMEText\ndef send_alert(msg_body):\n    msg = MIMEText(msg_body)\n    with smtplib.SMTP("smtp.gmail.com", 587) as s:\n        s.starttls()\n        s.login("you@gmail.com", "password")\n        s.send_message(msg)\nsend_alert("Motion detected!")'},
+{id:'p50',title:'سێرڤەری میوزیک',description:'سێرڤەری میوزیک بە MPD و وێب ئینتەرفەیس.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'لاڤا',date:Date.now()-86400000*11,code:'sudo apt update\nsudo apt install -y mpd mpc\nsudo systemctl enable mpd\nsudo systemctl start mpd\nmpc add /home/pi/Music/song.mp3\nmpc play'},
+{id:'p51',title:'وێستگەی کەشوهەوا بە Pi',description:'وێستگەی کەشوهەوا بە BME280 و وێب سێرڤەر.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'سەردار',date:Date.now()-86400000*10,code:'import smbus2\nimport bme280\nfrom flask import Flask, jsonify\nbus = smbus2.SMBus(1)\ncal = bme280.load_calibration_params(bus, 0x76)\napp = Flask(__name__)\n@app.route("/weather")\ndef weather():\n    d = bme280.sample(bus, 0x76, cal)\n    return jsonify({"t": round(d.temperature, 2), "h": round(d.humidity, 2)})\napp.run(host="0.0.0.0", port=5000)'},
+{id:'p52',title:'کۆنترۆڵی LED بە وێب',description:'کۆنترۆڵی LED لە ڕێگەی وێبگەڕەوە.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'ژیان',date:Date.now()-86400000*9,code:'from flask import Flask\nimport RPi.GPIO as GPIO\napp = Flask(__name__)\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(18, GPIO.OUT)\n@app.route("/led/<state>")\ndef led(state):\n    GPIO.output(18, state == "on")\n    return f"LED is {state}"\napp.run(host="0.0.0.0", port=5000)'},
+{id:'p53',title:'سێرڤەری تۆڕ بە Pi',description:'سێرڤەری تۆڕ بە nginx بۆ ماڵپەڕی ستاتیک.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'هەڵمەت',date:Date.now()-86400000*8,code:'sudo apt update\nsudo apt install -y nginx\nsudo systemctl enable nginx\nsudo systemctl start nginx\necho "<h1>Hello</h1>" | sudo tee /var/www/html/index.html'},
+{id:'p54',title:'ناسینەوەی پلەیت',description:'ناسینەوەی پلەیتی ئۆتۆمبێل بە OpenCV و Tesseract.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'ئاوات',date:Date.now()-86400000*7,code:'import cv2\nimport pytesseract\nimg = cv2.imread("/home/pi/car.jpg")\ngray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)\n_, thresh = cv2.threshold(gray, 150, 255, cv2.THRESH_BINARY)\ntext = pytesseract.image_to_string(thresh, config="--psm 8")\nprint(f"Plate: {text.strip()}")'},
+{id:'p55',title:'ماڵی زیرەک بە MQTT',description:'کۆنترۆڵی ماڵ بە MQTT broker Mosquitto.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'پەرێز',date:Date.now()-86400000*6,code:'sudo apt install -y mosquitto mosquitto-clients\nsudo systemctl enable mosquitto\nsudo systemctl start mosquitto\nmosquitto_sub -t "home/light" &\nmosquitto_pub -t "home/light" -m "ON"'},
+{id:'p56',title:'سێرڤەری فایل بە Samba',description:'سێرڤەری فایل بە Samba بۆ هاوبەشکردنی فایل لە تۆڕ.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'کارزان',date:Date.now()-86400000*5,code:'sudo apt install -y samba\nsudo mkdir /shared\nsudo chmod 777 /shared\nsudo systemctl restart smbd'},
+{id:'p57',title:'کۆنترۆڵی چرای ماڵ بە Pi',description:'کۆنترۆڵی چراکانی ماڵ بە ڕێلەی و ڕاسپبێری پای.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'شەنە',date:Date.now()-86400000*4,code:'import RPi.GPIO as GPIO\nfrom time import sleep\nGPIO.setmode(GPIO.BCM)\npins = [17, 27, 22]\nfor p in pins:\n    GPIO.setup(p, GPIO.OUT)\ntry:\n    while True:\n        for p in pins:\n            GPIO.output(p, True)\n            sleep(1)\n            GPIO.output(p, False)\n        sleep(1)\nexcept KeyboardInterrupt:\n    GPIO.cleanup()'},
+{id:'p58',title:'سیستەمی پشکنینی پاکێت',description:'پشکنینی پاکێتەکانی تۆڕ بە Scapy.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'ڕۆژان',date:Date.now()-86400000*3,code:'from scapy.all import sniff, IP\ndef cb(packet):\n    if IP in packet:\n        print(f"{packet[IP].src} -> {packet[IP].dst}")\nsniff(prn=cb, count=20)'},
+{id:'p59',title:'کامێرای وێستگەی کەشوهەوا',description:'کامێرا کە وێنەی ئاسمان دەگرێت بۆ شیکردنەوەی کەشوهەوا.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'بەرێوان',date:Date.now()-86400000*2,code:'from picamera import PiCamera\nfrom time import sleep\ncamera = PiCamera()\ncamera.resolution = (1920, 1080)\nwhile True:\n    camera.capture("/home/pi/sky.jpg")\n    print("Saved")\n    sleep(3600)'},
+{id:'p60',title:'سێرڤەری ئەمنیاتی Pi',description:'سێرڤەری ئەمنیاتی بە Suricata بۆ دۆزینەوەی هێرش.',category:'raspberry',image:CATEGORY_SVG.raspberry,author:'کاردۆ',date:Date.now()-86400000*1,code:'sudo apt install -y suricata\nsudo suricata-update\nsudo systemctl enable suricata\nsudo systemctl start suricata\nsudo tail -f /var/log/suricata/fast.log'},
+/* ELECTRONIC (20) */
+{id:'p61',title:'سیستەمی دەستگەیشتنی RFID',description:'دەرگای ئەلیکترۆنی بە کارتی RFID و ئاردوینۆ.',category:'electronic',image:CATEGORY_SVG.electronic,author:'کاروان',date:Date.now()-86400000*20,code:'#include <SPI.h>\n#include <MFRC522.h>\n#define SS_PIN 10\n#define RST_PIN 9\n#define RELAY 3\nMFRC522 rfid(SS_PIN, RST_PIN);\nvoid setup() {\n  Serial.begin(9600);\n  SPI.begin();\n  rfid.PCD_Init();\n  pinMode(RELAY, OUTPUT);\n}\nvoid loop() {\n  if (!rfid.PICC_IsNewCardPresent()) return;\n  if (!rfid.PICC_ReadCardSerial()) return;\n  String uid = "";\n  for (byte i = 0; i < rfid.uid.size; i++)\n    uid += String(rfid.uid.uidByte[i], HEX);\n  if (uid == "a1b2c3d4") {\n    digitalWrite(RELAY, HIGH);\n    delay(3000);\n    digitalWrite(RELAY, LOW);\n  }\n}'},
+{id:'p62',title:'چرای ئاگادارکردنەوە',description:'چرای ئاگادارکردنەوە کە لە تاریکیدا هەڵدەکات.',category:'electronic',image:CATEGORY_SVG.electronic,author:'ئارام',date:Date.now()-86400000*19,code:'const int ldr = A0, led = 13;\nvoid setup() { pinMode(led, OUTPUT); }\nvoid loop() {\n  digitalWrite(led, analogRead(ldr) < 300);\n  delay(100);\n}'},
+{id:'p63',title:'سیستەمی دەرگای ئەمنیاتی',description:'سیستەمی دەرگای ئەمنیاتی بە کۆدی PIN.',category:'electronic',image:CATEGORY_SVG.electronic,author:'دلێر',date:Date.now()-86400000*18,code:'#include <Keypad.h>\nchar keys[4][4] = {{"1","2","3","A"},{"4","5","6","B"},{"7","8","9","C"},{"*","0","#","D"}};\nbyte rp[4] = {9,8,7,6}, cp[4] = {5,4,3,2};\nKeypad kp = Keypad(makeKeymap(keys), rp, cp, 4, 4);\nString code = "1234", input = "";\nconst int relay = 10;\nvoid setup() { pinMode(relay, OUTPUT); }\nvoid loop() {\n  char k = kp.getKey();\n  if (k) {\n    input += k;\n    if (input.length() == 4) {\n      if (input == code) {\n        digitalWrite(relay, HIGH);\n        delay(3000);\n        digitalWrite(relay, LOW);\n      }\n      input = "";\n    }\n  }\n}'},
+{id:'p64',title:'هەستەوەری جووڵە',description:'هەستەوەری جووڵە بە PIR و چرا.',category:'electronic',image:CATEGORY_SVG.electronic,author:'هێرۆ',date:Date.now()-86400000*17,code:'const int pir = 2, led = 13;\nvoid setup() {\n  pinMode(pir, INPUT);\n  pinMode(led, OUTPUT);\n}\nvoid loop() {\n  if (digitalRead(pir)) {\n    digitalWrite(led, HIGH);\n    delay(3000);\n    digitalWrite(led, LOW);\n  }\n}'},
+{id:'p65',title:'کۆنترۆڵی مۆتۆر بە ڕێلەی',description:'کۆنترۆڵی مۆتۆری AC بە ڕێلەی.',category:'electronic',image:CATEGORY_SVG.electronic,author:'بەیان',date:Date.now()-86400000*16,code:'const int relay = 7, btn = 2;\nbool state = false;\nvoid setup() {\n  pinMode(relay, OUTPUT);\n  pinMode(btn, INPUT_PULLUP);\n}\nvoid loop() {\n  if (digitalRead(btn) == LOW) {\n    state = !state;\n    digitalWrite(relay, state);\n    delay(300);\n  }\n}'},
+{id:'p66',title:'سیستەمی پێوانەی مەودا',description:'پێوانەی مەودا بە HC-SR04 و LCD.',category:'electronic',image:CATEGORY_SVG.electronic,author:'شیلان',date:Date.now()-86400000*15,code:'#include <LiquidCrystal.h>\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\nconst int trig = 9, echo = 10;\nvoid setup() {\n  lcd.begin(16, 2);\n  pinMode(trig, OUTPUT);\n  pinMode(echo, INPUT);\n}\nvoid loop() {\n  digitalWrite(trig, LOW); delayMicroseconds(2);\n  digitalWrite(trig, HIGH); delayMicroseconds(10);\n  digitalWrite(trig, LOW);\n  long d = pulseIn(echo, HIGH) * 0.034 / 2;\n  lcd.setCursor(0, 0);\n  lcd.print("Dist: ");\n  lcd.print(d);\n  delay(500);\n}'},
+{id:'p67',title:'پێوانەی پلەی گەرمی LM35',description:'پێوانەی پلەی گەرمی بە LM35.',category:'electronic',image:CATEGORY_SVG.electronic,author:'ئازاد',date:Date.now()-86400000*14,code:'const int sensor = A0;\nvoid setup() { Serial.begin(9600); }\nvoid loop() {\n  float v = analogRead(sensor) * 5.0 / 1023.0;\n  Serial.print(v * 100);\n  Serial.println(" C");\n  delay(1000);\n}'},
+{id:'p68',title:'سیستەمی ئاودێری سادە',description:'سیستەمی ئاودێری سادە بە تایمەر.',category:'electronic',image:CATEGORY_SVG.electronic,author:'ڕێبەر',date:Date.now()-86400000*13,code:'const int pump = 7;\nunsigned long last = 0;\nvoid setup() { pinMode(pump, OUTPUT); }\nvoid loop() {\n  if (millis() - last > 3600000UL) {\n    digitalWrite(pump, HIGH);\n    delay(5000);\n    digitalWrite(pump, LOW);\n    last = millis();\n  }\n}'},
+{id:'p69',title:'چرای بلیمپ',description:'چرای بلیمپ کە هەڵدەکات و دەکوژێتەوە.',category:'electronic',image:CATEGORY_SVG.electronic,author:'نەرمین',date:Date.now()-86400000*12,code:'const int led = 9;\nvoid setup() { pinMode(led, OUTPUT); }\nvoid loop() {\n  for (int i = 0; i <= 255; i += 5) {\n    analogWrite(led, i);\n    delay(10);\n  }\n  for (int i = 255; i >= 0; i -= 5) {\n    analogWrite(led, i);\n    delay(10);\n  }\n}'},
+{id:'p70',title:'سیستەمی ئاگادارکردنەوەی دووکەڵ',description:'ئاگادارکردنەوەی دووکەڵ بە MQ-2.',category:'electronic',image:CATEGORY_SVG.electronic,author:'زانا',date:Date.now()-86400000*11,code:'const int smoke = A0, buzzer = 8;\nvoid setup() { pinMode(buzzer, OUTPUT); }\nvoid loop() {\n  if (analogRead(smoke) > 400) tone(buzzer, 1000);\n  else noTone(buzzer);\n  delay(100);\n}'},
+{id:'p71',title:'کۆنترۆڵی بارودۆخی ژینگە',description:'کۆنترۆڵی پلەی گەرمی و شێ بە DHT11 و LCD.',category:'electronic',image:CATEGORY_SVG.electronic,author:'سیروان',date:Date.now()-86400000*10,code:'#include <DHT.h>\n#include <LiquidCrystal.h>\nDHT dht(2, DHT11);\nLiquidCrystal lcd(12, 11, 5, 4, 3, 6);\nvoid setup() {\n  dht.begin();\n  lcd.begin(16, 2);\n}\nvoid loop() {\n  float t = dht.readTemperature(), h = dht.readHumidity();\n  lcd.setCursor(0, 0);\n  lcd.print("T: "); lcd.print(t); lcd.print("C ");\n  lcd.setCursor(0, 1);\n  lcd.print("H: "); lcd.print(h); lcd.print("% ");\n  delay(2000);\n}'},
+{id:'p72',title:'سیستەمی پارکینگ سادە',description:'سیستەمی پارکینگ بە IR و LCD.',category:'electronic',image:CATEGORY_SVG.electronic,author:'هاوبەر',date:Date.now()-86400000*9,code:'#include <LiquidCrystal.h>\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\nconst int ir = 7;\nvoid setup() {\n  lcd.begin(16, 2);\n  pinMode(ir, INPUT);\n}\nvoid loop() {\n  lcd.setCursor(0, 0);\n  lcd.print(digitalRead(ir) == LOW ? "Parking: FULL" : "Parking: OK  ");\n  delay(500);\n}'},
+{id:'p73',title:'پێوانەی تێرۆستی',description:'پێوانەی تێرۆست بە پۆتێنشیۆمەتەر.',category:'electronic',image:CATEGORY_SVG.electronic,author:'ئاکام',date:Date.now()-86400000*8,code:'const int pot = A0, relay = 7;\nvoid setup() { pinMode(relay, OUTPUT); }\nvoid loop() {\n  digitalWrite(relay, analogRead(pot) < 512);\n  delay(500);\n}'},
+{id:'p74',title:'سیستەمی دەرگای ئۆتۆماتیک',description:'دەرگای ئۆتۆماتیک بە سێرڤۆ و PIR.',category:'electronic',image:CATEGORY_SVG.electronic,author:'لاڤا',date:Date.now()-86400000*7,code:'#include <Servo.h>\nServo door;\nconst int pir = 2;\nvoid setup() {\n  door.attach(9);\n  pinMode(pir, INPUT);\n  door.write(0);\n}\nvoid loop() {\n  if (digitalRead(pir)) {\n    door.write(90);\n    delay(3000);\n    door.write(0);\n    delay(1000);\n  }\n}'},
+{id:'p75',title:'کۆنترۆڵی فەن',description:'کۆنترۆڵی فەن بە پلەی گەرمی.',category:'electronic',image:CATEGORY_SVG.electronic,author:'سەردار',date:Date.now()-86400000*6,code:'#include <DHT.h>\nDHT dht(2, DHT11);\nconst int fan = 9;\nvoid setup() {\n  dht.begin();\n  pinMode(fan, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(fan, dht.readTemperature() > 30);\n  delay(2000);\n}'},
+{id:'p76',title:'ئاگادارکردنەوەی ئاگر',description:'ئاگادارکردنەوەی ئاگر بە فلەیەم سێنسەر و بزوێنەر.',category:'electronic',image:CATEGORY_SVG.electronic,author:'ژیان',date:Date.now()-86400000*5,code:'const int flame = A0, buzzer = 8;\nvoid setup() { pinMode(buzzer, OUTPUT); }\nvoid loop() {\n  if (analogRead(flame) < 300) tone(buzzer, 1000);\n  else noTone(buzzer);\n  delay(100);\n}'},
+{id:'p77',title:'سیستەمی ئاودێری ڕوەک',description:'ئاودێری ڕوەک بە شێ سێنسەر و پۆمپ.',category:'electronic',image:CATEGORY_SVG.electronic,author:'هەڵمەت',date:Date.now()-86400000*4,code:'const int soil = A0, pump = 7;\nvoid setup() { pinMode(pump, OUTPUT); }\nvoid loop() {\n  if (analogRead(soil) < 400) {\n    digitalWrite(pump, HIGH);\n    delay(3000);\n    digitalWrite(pump, LOW);\n  }\n  delay(5000);\n}'},
+{id:'p78',title:'پێوانەی تەرازوو',description:'پێوانەی کێش بە Load Cell و HX711.',category:'electronic',image:CATEGORY_SVG.electronic,author:'ئاوات',date:Date.now()-86400000*3,code:'#include "HX711.h"\nHX711 scale;\nvoid setup() {\n  Serial.begin(9600);\n  scale.begin(2, 3);\n  scale.set_scale(2280.f);\n  scale.tare();\n}\nvoid loop() {\n  Serial.println(scale.get_units(10));\n  delay(500);\n}'},
+{id:'p79',title:'سیستەمی ئەمنیاتی ماڵ',description:'سیستەمی ئەمنیاتی ماڵ بە PIR، بزوێنەر و LED.',category:'electronic',image:CATEGORY_SVG.electronic,author:'پەرێز',date:Date.now()-86400000*2,code:'const int pir = 2, buzzer = 8, led = 13;\nvoid setup() {\n  pinMode(pir, INPUT);\n  pinMode(buzzer, OUTPUT);\n  pinMode(led, OUTPUT);\n}\nvoid loop() {\n  if (digitalRead(pir)) {\n    tone(buzzer, 1000);\n    digitalWrite(led, HIGH);\n    delay(2000);\n    noTone(buzzer);\n    digitalWrite(led, LOW);\n  }\n}'},
+{id:'p80',title:'چرای ڕووناکی ئۆتۆماتیک',description:'چرای ڕووناکی ئۆتۆماتیک بە LDR و ڕێلەی.',category:'electronic',image:CATEGORY_SVG.electronic,author:'کارزان',date:Date.now()-86400000*1,code:'const int ldr = A0, relay = 7;\nvoid setup() { pinMode(relay, OUTPUT); }\nvoid loop() {\n  digitalWrite(relay, analogRead(ldr) < 300);\n  delay(500);\n}'},
+/* MICROCONTROLLER (25) */
+{id:'p81',title:'وێستگەی کەشوهەوا بە ESP32',description:'وێستگەی کەشوهەوا بە ESP32 و BME280.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'دلێر',date:Date.now()-86400000*25,code:'#include <Wire.h>\n#include <Adafruit_BME280.h>\n#include <WiFi.h>\nAdafruit_BME280 bme;\nconst char* ssid = "YOUR_WIFI";\nconst char* pass = "YOUR_PASS";\nvoid setup() {\n  Serial.begin(115200);\n  bme.begin(0x76);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n}\nvoid loop() {\n  Serial.println(bme.readTemperature());\n  delay(2000);\n}'},
+{id:'p82',title:'ESP32 وێب سێرڤەر',description:'وێب سێرڤەر بە ESP32 بۆ کۆنترۆڵی LED.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'کاروان',date:Date.now()-86400000*24,code:'#include <WiFi.h>\n#include <WebServer.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nWebServer server(80);\nconst int led = 2;\nvoid setup() {\n  pinMode(led, OUTPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  server.on("/on", []() { digitalWrite(led, HIGH); server.send(200, "text/plain", "ON"); });\n  server.on("/off", []() { digitalWrite(led, LOW); server.send(200, "text/plain", "OFF"); });\n  server.begin();\n}\nvoid loop() { server.handleClient(); }'},
+{id:'p83',title:'ESP8266 بە ThingSpeak',description:'ناردنی داتای شێ بۆ ThingSpeak بە ESP8266.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'ئارام',date:Date.now()-86400000*23,code:'#include <ESP8266WiFi.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nString apiKey = "TS_KEY";\nWiFiClient client;\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n}\nvoid loop() {\n  int soil = analogRead(A0);\n  if (client.connect("api.thingspeak.com", 80)) {\n    String data = "api_key=" + apiKey + "&field1=" + soil;\n    client.print("POST /update HTTP/1.1\\r\\nHost: api.thingspeak.com\\r\\n");\n    client.print("Content-Type: application/x-www-form-urlencoded\\r\\n");\n    client.print("Content-Length: " + String(data.length()) + "\\r\\n\\r\\n");\n    client.print(data);\n  }\n  client.stop();\n  delay(20000);\n}'},
+{id:'p84',title:'Arduino Nano بە OLED',description:'پیشاندانی داتا لەسەر OLED بە Arduino Nano.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'هێرۆ',date:Date.now()-86400000*22,code:'#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\nAdafruit_SSD1306 d(128, 64, &Wire, -1);\nvoid setup() {\n  d.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  d.clearDisplay();\n  d.setTextSize(2);\n  d.setTextColor(WHITE);\n  d.setCursor(0, 0);\n  d.println("Sangar Tech");\n  d.display();\n}\nvoid loop() {}'},
+{id:'p85',title:'STM32 بە LED',description:'بلینککردنی LED بە STM32.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'بەیان',date:Date.now()-86400000*21,code:'#include "stm32f4xx.h"\nvoid delay(volatile uint32_t c) {\n  while (c--) __asm__("nop");\n}\nint main(void) {\n  RCC->AHB1ENR |= RCC_AHB1ENR_GPIODEN;\n  GPIOD->MODER |= (1 << 24);\n  while (1) {\n    GPIOD->ODR ^= (1 << 12);\n    delay(1000000);\n  }\n}'},
+{id:'p86',title:'کۆنترۆڵی ماڵ بە ESP32',description:'کۆنترۆڵی چراکانی ماڵ بە ESP32 و وێب.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'شیلان',date:Date.now()-86400000*20,code:'#include <WiFi.h>\n#include <WebServer.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nWebServer server(80);\nconst int l1 = 2, l2 = 4;\nvoid setup() {\n  pinMode(l1, OUTPUT);\n  pinMode(l2, OUTPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  server.on("/l1", []() { digitalWrite(l1, !digitalRead(l1)); server.send(200, "text/plain", "OK"); });\n  server.on("/l2", []() { digitalWrite(l2, !digitalRead(l2)); server.send(200, "text/plain", "OK"); });\n  server.begin();\n}\nvoid loop() { server.handleClient(); }'},
+{id:'p87',title:'سیستەمی ئاگادارکردنەوە بە Wi-Fi',description:'ئاگادارکردنەوەی جووڵە بە ESP8266 و Telegram.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'ئازاد',date:Date.now()-86400000*19,code:'#include <ESP8266WiFi.h>\n#include <WiFiClientSecure.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nString botToken = "BOT";\nString chatId = "ID";\nconst int pir = 14;\nvoid setup() {\n  pinMode(pir, INPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n}\nvoid loop() {\n  if (digitalRead(pir)) {\n    WiFiClientSecure c;\n    c.setInsecure();\n    if (c.connect("api.telegram.org", 443)) {\n      String url = "/bot" + botToken + "/sendMessage?chat_id=" + chatId + "&text=Motion!";\n      c.print("GET " + url + " HTTP/1.1\\r\\nHost: api.telegram.org\\r\\n\\r\\n");\n    }\n    delay(10000);\n  }\n}'},
+{id:'p88',title:'پێوانەی شێ بە Wi-Fi',description:'پێوانەی شێی خاک بە ESP32 و ThingSpeak.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'ڕێبەر',date:Date.now()-86400000*18,code:'#include <WiFi.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nconst int soil = 34;\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n}\nvoid loop() {\n  Serial.println(analogRead(soil));\n  delay(10000);\n}'},
+{id:'p89',title:'کۆنترۆڵی چرا بە MQTT',description:'کۆنترۆڵی چرا بە MQTT لەسەر ESP32.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'نەرمین',date:Date.now()-86400000*17,code:'#include <WiFi.h>\n#include <PubSubClient.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nWiFiClient esp;\nPubSubClient client(esp);\nconst int led = 2;\nvoid cb(char* t, byte* p, unsigned int l) {\n  digitalWrite(led, p[0] == 49);\n}\nvoid setup() {\n  pinMode(led, OUTPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  client.setServer("test.mosquitto.org", 1883);\n  client.setCallback(cb);\n}\nvoid loop() {\n  if (!client.connected()) client.connect("esp32-1");\n  client.subscribe("home/light");\n  client.loop();\n}'},
+{id:'p90',title:'سیستەمی پارکینگ بە ESP32',description:'سیستەمی پارکینگ بە ESP32 و HC-SR04.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'زانا',date:Date.now()-86400000*16,code:'#include <WiFi.h>\nconst int trig = 5, echo = 18;\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(trig, OUTPUT);\n  pinMode(echo, INPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n}\nvoid loop() {\n  digitalWrite(trig, LOW); delayMicroseconds(2);\n  digitalWrite(trig, HIGH); delayMicroseconds(10);\n  digitalWrite(trig, LOW);\n  Serial.println(pulseIn(echo, HIGH) * 0.034 / 2);\n  delay(500);\n}'},
+{id:'p91',title:'کۆنترۆڵی پەنکەر بە Wi-Fi',description:'کۆنترۆڵی پەنکەر بە ESP32 و وێب.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'سیروان',date:Date.now()-86400000*15,code:'#include <WiFi.h>\n#include <WebServer.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nWebServer server(80);\nconst int fan = 5;\nvoid setup() {\n  pinMode(fan, OUTPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  server.on("/on", []() { digitalWrite(fan, HIGH); server.send(200, "text/plain", "ON"); });\n  server.on("/off", []() { digitalWrite(fan, LOW); server.send(200, "text/plain", "OFF"); });\n  server.begin();\n}\nvoid loop() { server.handleClient(); }'},
+{id:'p92',title:'سیستەمی ئاودێری بە Telegram',description:'سیستەمی ئاودێری بە ESP32 و Telegram.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'هاوبەر',date:Date.now()-86400000*14,code:'#include <WiFi.h>\n#include <WiFiClientSecure.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nString bot = "BOT";\nString cid = "ID";\nconst int soil = 34, pump = 5;\nvoid setup() {\n  pinMode(pump, OUTPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n}\nvoid loop() {\n  if (analogRead(soil) < 400) {\n    digitalWrite(pump, HIGH);\n    delay(3000);\n    digitalWrite(pump, LOW);\n    WiFiClientSecure c;\n    c.setInsecure();\n    if (c.connect("api.telegram.org", 443)) {\n      String url = "/bot" + bot + "/sendMessage?chat_id=" + cid + "&text=Watered!";\n      c.print("GET " + url + " HTTP/1.1\\r\\nHost: api.telegram.org\\r\\n\\r\\n");\n    }\n  }\n  delay(10000);\n}'},
+{id:'p93',title:'پێوانەی کوالیتی هەوا',description:'پێوانەی کوالیتی هەوا بە MQ-135 و ESP32.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'ئاکام',date:Date.now()-86400000*13,code:'#include <WiFi.h>\nconst int mq = 34;\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n}\nvoid loop() {\n  Serial.println(analogRead(mq));\n  delay(2000);\n}'},
+{id:'p94',title:'دەرگای ئەمنیاتی بە ESP32',description:'دەرگای ئەمنیاتی بە ESP32 و RFID.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'لاڤا',date:Date.now()-86400000*12,code:'#include <SPI.h>\n#include <MFRC522.h>\n#define SS_PIN 5\n#define RST_PIN 22\nMFRC522 rfid(SS_PIN, RST_PIN);\nconst int relay = 4;\nvoid setup() {\n  Serial.begin(115200);\n  SPI.begin();\n  rfid.PCD_Init();\n  pinMode(relay, OUTPUT);\n}\nvoid loop() {\n  if (!rfid.PICC_IsNewCardPresent()) return;\n  if (!rfid.PICC_ReadCardSerial()) return;\n  String uid = "";\n  for (byte i = 0; i < rfid.uid.size; i++)\n    uid += String(rfid.uid.uidByte[i], HEX);\n  if (uid == "a1b2c3d4") {\n    digitalWrite(relay, HIGH);\n    delay(3000);\n    digitalWrite(relay, LOW);\n  }\n}'},
+{id:'p95',title:'کۆنترۆڵی مۆتۆر بە Wi-Fi',description:'کۆنترۆڵی مۆتۆر بە ESP32 و وێب.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'سەردار',date:Date.now()-86400000*11,code:'#include <WiFi.h>\n#include <WebServer.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nWebServer server(80);\nconst int in1 = 5, in2 = 18;\nvoid setup() {\n  pinMode(in1, OUTPUT);\n  pinMode(in2, OUTPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  server.on("/fwd", []() { digitalWrite(in1, HIGH); digitalWrite(in2, LOW); server.send(200, "text/plain", "FWD"); });\n  server.on("/rev", []() { digitalWrite(in1, LOW); digitalWrite(in2, HIGH); server.send(200, "text/plain", "REV"); });\n  server.on("/stop", []() { digitalWrite(in1, LOW); digitalWrite(in2, LOW); server.send(200, "text/plain", "STOP"); });\n  server.begin();\n}\nvoid loop() { server.handleClient(); }'},
+{id:'p96',title:'ئاگادارکردنەوەی جووڵە بە Wi-Fi',description:'ئاگادارکردنەوەی جووڵە بە ESP32.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'ژیان',date:Date.now()-86400000*10,code:'#include <WiFi.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nconst int pir = 4;\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(pir, INPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n}\nvoid loop() {\n  if (digitalRead(pir)) {\n    Serial.println("Motion!");\n    delay(5000);\n  }\n}'},
+{id:'p97',title:'وێستگەی کەشوهەوا بە ThingSpeak',description:'وێستگەی کەشوهەوا کە داتا بۆ ThingSpeak دەنێرێت.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'هەڵمەت',date:Date.now()-86400000*9,code:'#include <WiFi.h>\n#include <Wire.h>\n#include <Adafruit_BME280.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nAdafruit_BME280 bme;\nvoid setup() {\n  Serial.begin(115200);\n  bme.begin(0x76);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n}\nvoid loop() {\n  Serial.println(bme.readTemperature());\n  delay(20000);\n}'},
+{id:'p98',title:'کۆنترۆڵی LED بە MQTT',description:'کۆنترۆڵی LED بە MQTT broker.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'ئاوات',date:Date.now()-86400000*8,code:'#include <WiFi.h>\n#include <PubSubClient.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nWiFiClient esp;\nPubSubClient client(esp);\nconst int led = 2;\nvoid cb(char* t, byte* p, unsigned int l) {\n  digitalWrite(led, p[0] == 49);\n}\nvoid setup() {\n  pinMode(led, OUTPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  client.setServer("broker.hivemq.com", 1883);\n  client.setCallback(cb);\n}\nvoid loop() {\n  if (!client.connected()) client.connect("esp-1");\n  client.subscribe("led/state");\n  client.loop();\n}'},
+{id:'p99',title:'سیستەمی ئاودێری ئۆتۆماتیک',description:'ئاودێری ئۆتۆماتیک بە ESP8266.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'پەرێز',date:Date.now()-86400000*7,code:'#include <ESP8266WiFi.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nconst int pump = 5;\nvoid setup() {\n  pinMode(pump, OUTPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n}\nvoid loop() {\n  if (analogRead(A0) < 400) {\n    digitalWrite(pump, HIGH);\n    delay(3000);\n    digitalWrite(pump, LOW);\n  }\n  delay(5000);\n}'},
+{id:'p100',title:'کۆنترۆڵی ماڵ بە Blynk',description:'کۆنترۆڵی ماڵ بە ESP8266 و Blynk.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'کارزان',date:Date.now()-86400000*6,code:'#define BLYNK_PRINT Serial\n#include <ESP8266WiFi.h>\n#include <BlynkSimpleEsp8266.h>\nchar auth[] = "BLYNK_TOKEN";\nchar ssid[] = "WIFI";\nchar pass[] = "PASS";\nconst int led = 2;\nBLYNK_WRITE(V1) { digitalWrite(led, param.asInt()); }\nvoid setup() {\n  pinMode(led, OUTPUT);\n  Blynk.begin(auth, ssid, pass);\n}\nvoid loop() { Blynk.run(); }'},
+{id:'p101',title:'ئاگادارکردنەوەی ئاگر بە ESP32',description:'ئاگادارکردنەوەی ئاگر بە ESP32 و بزوێنەر.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'شەنە',date:Date.now()-86400000*5,code:'const int flame = 34, buzzer = 5;\nvoid setup() { pinMode(buzzer, OUTPUT); }\nvoid loop() {\n  if (analogRead(flame) < 300) tone(buzzer, 1000);\n  else noTone(buzzer);\n  delay(100);\n}'},
+{id:'p102',title:'پێوانەی شێ بە Wi-Fi',description:'پێوانەی شێی خاک بە ESP8266 و وێب.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'بەرێوان',date:Date.now()-86400000*4,code:'#include <ESP8266WiFi.h>\n#include <ESP8266WebServer.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nESP8266WebServer server(80);\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  server.on("/", []() {\n    server.send(200, "text/plain", String(analogRead(A0)));\n  });\n  server.begin();\n}\nvoid loop() { server.handleClient(); }'},
+{id:'p103',title:'سیستەمی پارکینگ زیرەک',description:'سیستەمی پارکینگ زیرەک بە ESP32 و وێب.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'کاردۆ',date:Date.now()-86400000*3,code:'#include <WiFi.h>\n#include <WebServer.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nWebServer server(80);\nconst int trig = 5, echo = 18;\nvoid setup() {\n  pinMode(trig, OUTPUT);\n  pinMode(echo, INPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  server.on("/", []() {\n    digitalWrite(trig, LOW); delayMicroseconds(2);\n    digitalWrite(trig, HIGH); delayMicroseconds(10);\n    digitalWrite(trig, LOW);\n    server.send(200, "text/plain", String(pulseIn(echo, HIGH) * 0.034 / 2));\n  });\n  server.begin();\n}\nvoid loop() { server.handleClient(); }'},
+{id:'p104',title:'کۆنترۆڵی پەنکەر بە Telegram',description:'کۆنترۆڵی پەنکەر بە ESP32 و Telegram.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'ڕۆژان',date:Date.now()-86400000*2,code:'#include <WiFi.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nconst int fan = 5;\nvoid setup() {\n  pinMode(fan, OUTPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n}\nvoid loop() {\n  digitalWrite(fan, HIGH);\n  delay(5000);\n  digitalWrite(fan, LOW);\n  delay(5000);\n}'},
+{id:'p105',title:'سیستەمی ئەمنیاتی ماڵ بە Wi-Fi',description:'سیستەمی ئەمنیاتی ماڵ بە ESP32 و وێب.',category:'microcontroller',image:CATEGORY_SVG.microcontroller,author:'بێخال',date:Date.now()-86400000*1,code:'#include <WiFi.h>\n#include <WebServer.h>\nconst char* ssid = "WIFI";\nconst char* pass = "PASS";\nWebServer server(80);\nconst int pir = 4, buzzer = 5;\nvoid setup() {\n  pinMode(pir, INPUT);\n  pinMode(buzzer, OUTPUT);\n  WiFi.begin(ssid, pass);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  server.on("/", []() {\n    server.send(200, "text/plain", digitalRead(pir) ? "INTRUDER!" : "Safe");\n  });\n  server.begin();\n}\nvoid loop() {\n  if (digitalRead(pir)) tone(buzzer, 1000);\n  else noTone(buzzer);\n  server.handleClient();\n}'}
+];
+
+/* ============ Storage ============ */
+const LS_USERS = 'th_users';
+const LS_PROJECTS = 'th_projects_v4';
+const LS_CURRENT = 'th_current';
+const LS_VER = 'th_projects_ver';
+const PROJECTS_VERSION = 'v4-likes-comments-points';
+const POINTS_PER_PROJECT = 10;
+const POINTS_500_LIKES = 100;
+const WINNER_THRESHOLD = 100;
+
+function getUsers(){ return JSON.parse(localStorage.getItem(LS_USERS) || '[]'); }
+function saveUsers(u){ localStorage.setItem(LS_USERS, JSON.stringify(u)); }
+
+function normalizeProject(p){
+  return Object.assign({}, p, {
+    likes: Array.isArray(p.likes) ? p.likes : [],
+    comments: Array.isArray(p.comments) ? p.comments : []
+  });
+}
+
+function getProjects(){
+  const raw = localStorage.getItem(LS_PROJECTS);
+  const storedVer = localStorage.getItem(LS_VER);
+  if (raw === null || storedVer !== PROJECTS_VERSION) {
+    let existing = [];
+    try { existing = JSON.parse(raw || '[]'); } catch(e){}
+    const demoIds = new Set(DEFAULT_PROJECTS.map(p => p.id));
+    const userProjects = existing.filter(p =>
+      !demoIds.has(p.id) && !p.id.startsWith('demo-') && !/^p\d+$/.test(p.id)
+    ).map(normalizeProject);
+    const merged = [...DEFAULT_PROJECTS.map(normalizeProject), ...userProjects];
+    saveProjects(merged);
+    localStorage.setItem(LS_VER, PROJECTS_VERSION);
+    return merged;
+  }
+  const list = JSON.parse(raw);
+  return list.map(normalizeProject);
+}
+function saveProjects(p){ localStorage.setItem(LS_PROJECTS, JSON.stringify(p)); }
+function getCurrentUser(){ return localStorage.getItem(LS_CURRENT); }
+function setCurrentUser(u){
+  if (u) localStorage.setItem(LS_CURRENT, u);
+  else localStorage.removeItem(LS_CURRENT);
+}
+
+/* ============ Points System ============ */
+function getProjectPoints(p){
+  let pts = POINTS_PER_PROJECT;
+  if (p.likes.length >= 500) pts += POINTS_500_LIKES;
+  return pts;
+}
+function getUserPoints(username){
+  const myProjects = getProjects().filter(p => p.author === username);
+  return myProjects.reduce((s, p) => s + getProjectPoints(p), 0);
+}
+function getAllUsersWithStats(){
+  return getUsers().map(u => {
+    const myProjects = getProjects().filter(p => p.author === u.name);
+    const totalLikes = myProjects.reduce((s, p) => s + p.likes.length, 0);
+    const points = myProjects.reduce((s, p) => s + getProjectPoints(p), 0);
+    return {
+      name: u.name, phone: u.phone,
+      projectCount: myProjects.length,
+      totalLikes,
+      points,
+      isWinner: points >= WINNER_THRESHOLD
+    };
+  }).sort((a, b) => b.points - a.points || b.projectCount - a.projectCount);
+}
+
+function updateLeaderboard(){
+  const box = document.getElementById('leaderboard');
+  const bar = document.getElementById('topMemberBar');
+  const text = document.getElementById('topMemberText');
+  const users = getAllUsersWithStats();
+
+  if (users.length === 0) {
+    box.innerHTML = '<div class="medal">🏅</div><div class="info"><div class="lb-title">پێشەنگ</div><div class="lb-name">هێشتا هیچ ئەندامێک نییە</div><div class="lb-points">یەکەم ئەندام بە!</div></div>';
+    bar.classList.remove('show');
+    document.body.classList.remove('has-top-banner');
+    return;
+  }
+  const top = users[0];
+  const progress = Math.min(100, Math.round(top.points));
+
+  if (top.isWinner) {
+    box.innerHTML =
+      '<div class="medal">🏆</div><div class="info">' +
+        '<div class="lb-title">🏅 براوەی پلاتفۆرم</div>' +
+        '<div class="lb-name">' + escapeHtml(top.name) + ' <span class="prize-badge">🎁 دیاری</span></div>' +
+        '<div class="lb-points"><b>' + top.points + '</b> خاڵ <span>' + top.projectCount + ' پرۆژە</span><span>' + top.totalLikes + ' لایک</span></div>' +
+      '</div>';
+    bar.classList.add('show');
+    document.body.classList.add('has-top-banner');
+    text.innerHTML = '🎉 <span class="name">' + escapeHtml(top.name) + '</span> بە ' + top.points + ' خاڵ گەیشتە دیاری!';
+  } else {
+    box.innerHTML =
+      '<div class="medal">🥇</div><div class="info">' +
+        '<div class="lb-title">پێشەنگی ئێستا</div>' +
+        '<div class="lb-name">' + escapeHtml(top.name) + '</div>' +
+        '<div class="lb-points"><b>' + top.points + '</b> / 100 خاڵ <span>' + top.projectCount + ' پرۆژە</span><span>' + top.totalLikes + ' لایک</span></div>' +
+        '<div class="progress-bar"><div class="progress-fill" style="width:' + progress + '%"></div></div>' +
+      '</div>';
+    bar.classList.remove('show');
+    document.body.classList.remove('has-top-banner');
+  }
+}
+
+/* ============ Helpers ============ */
+function toast(msg, type){
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || '');
+  el.textContent = msg;
+  document.getElementById('toastContainer').appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => {
+    el.classList.remove('show');
+    setTimeout(() => el.remove(), 400);
+  }, 3200);
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formatDate(ts){
+  try { return new Date(ts).toLocaleDateString('ku', {year:'numeric',month:'short',day:'numeric'}); }
+  catch(e){ return ''; }
+}
+function formatTime(ts){
+  try { return new Date(ts).toLocaleDateString('ku', {year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); }
+  catch(e){ return ''; }
+}
+function normalizePhone(raw){
+  if (!raw) return null;
+  const digits = String(raw).replace(/[^\d]/g, '');
+  if (digits.length < 10 || digits.length > 15) return null;
+  return digits;
+}
+function simpleHash(str){
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = ((h << 5) - h) + str.charCodeAt(i);
+    h |= 0;
+  }
+  return 'h' + Math.abs(h).toString(36);
+}
+function verifyPass(input, stored){
+  if (!stored) return false;
+  if (stored.startsWith('h')) return simpleHash(input) === stored;
+  return input === stored;
+}
+async function copyText(text){
+  try {
+    if (navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch(e){}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch(e){ return false; }
+}
+
+/* ============ Syntax Highlighter ============ */
+const HL_KEYWORDS = new Set(['if','else','for','while','do','switch','case','default','break','continue','return','goto','try','catch','throw','new','delete','sizeof','typedef','struct','class','public','private','protected','virtual','static','const','volatile','extern','inline','namespace','using','template','typename','operator','friend','explicit','this','true','false','nullptr','def','from','import','as','in','is','not','and','or','with','lambda','elif','except','finally','pass','raise','yield']);
+const HL_TYPES = new Set(['void','int','char','float','double','long','short','unsigned','signed','bool','boolean','byte','word','size_t','uint8_t','uint16_t','uint32_t','int8_t','int16_t','int32_t','uint64_t','int64_t','String','auto','register']);
+const HL_CONSTANTS = new Set(['HIGH','LOW','INPUT','OUTPUT','INPUT_PULLUP','LED_BUILTIN','NULL','A0','A1','A2','A3','A4','A5','A6','A7','PI','True','False','None']);
+
+function highlightCode(raw){
+  if (!raw) return '';
+  const re = /(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*)(#[A-Za-z_]\w*)|(<[A-Za-z_][^>\n]*>)|(0x[0-9a-fA-F]+|0b[01]+|\b\d+\.?\d*[fFlLuU]?\b)|([A-Za-z_]\w*)/gm;
+  let out = '', last = 0, m;
+  while ((m = re.exec(raw)) !== null){
+    out += escapeHtml(raw.slice(last, m.index));
+    if (m[1]) out += '<span class="tok-comment">' + escapeHtml(m[1]) + '</span>';
+    else if (m[2]) out += '<span class="tok-string">' + escapeHtml(m[2]) + '</span>';
+    else if (m[4]) out += escapeHtml(m[3]) + '<span class="tok-preproc">' + escapeHtml(m[4]) + '</span>';
+    else if (m[5]) out += '<span class="tok-header">' + escapeHtml(m[5]) + '</span>';
+    else if (m[6]) out += '<span class="tok-number">' + escapeHtml(m[6]) + '</span>';
+    else if (m[7]) {
+      const w = m[7];
+      if (HL_KEYWORDS.has(w)) out += '<span class="tok-keyword">' + escapeHtml(w) + '</span>';
+      else if (HL_TYPES.has(w)) out += '<span class="tok-type">' + escapeHtml(w) + '</span>';
+      else if (HL_CONSTANTS.has(w)) out += '<span class="tok-constant">' + escapeHtml(w) + '</span>';
+      else {
+        const rest = raw.slice(m.index + w.length);
+        if (/^\s*\(/.test(rest)) out += '<span class="tok-function">' + escapeHtml(w) + '</span>';
+        else out += escapeHtml(w);
+      }
+    }
+    last = re.lastIndex;
+  }
+  out += escapeHtml(raw.slice(last));
+  return out;
+}
+
+/* ============ Modals ============ */
+function openModal(id){
+  const m = document.getElementById(id);
+  if (!m) return;
+  m.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id){
+  const m = document.getElementById(id);
+  if (!m) return;
+  m.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('click', (e) => { if (e.target === m) closeModal(m.id); });
+});
+document.querySelectorAll('[data-close]').forEach(btn => {
+  btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+});
+document.querySelectorAll('[data-open]').forEach(el => {
+  el.addEventListener('click', () => {
+    const cur = el.getAttribute('data-close-current');
+    if (cur) closeModal(cur);
+    openModal(el.getAttribute('data-open'));
+  });
+});
+
+/* ============ Nav Auth ============ */
+function renderNavAuth(){
+  const box = document.getElementById('navAuth');
+  const user = getCurrentUser();
+  if (user){
+    const initial = user.trim().charAt(0).toUpperCase();
+    const pts = getUserPoints(user);
+    const isWinner = pts >= WINNER_THRESHOLD;
+    box.innerHTML =
+      '<button class="btn btn-primary btn-sm" id="navAddBtn">+ پرۆژە</button>' +
+      '<div class="user-chip">' +
+        '<div class="user-avatar' + (isWinner ? ' winner' : '') + '">' + escapeHtml(initial) + '</div>' +
+        '<div>' +
+          '<div class="user-name">' + escapeHtml(user) + '</div>' +
+          '<div class="user-points">' + pts + ' خاڵ' + (isWinner ? ' 🏆' : '') + '</div>' +
+        '</div>' +
+        '<button class="btn btn-outline btn-sm" id="logoutBtn" title="چوونەدەرەوە">↩</button>' +
+      '</div>';
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      setCurrentUser(null);
+      toast('بە سەرکەوتوویی چوویتە دەرەوە', 'success');
+      renderNavAuth(); renderProjects(); updateLeaderboard();
+    });
+    document.getElementById('navAddBtn').addEventListener('click', () => openModal('projectModal'));
+  } else {
+    box.innerHTML =
+      '<button class="btn btn-outline btn-sm" id="navLoginBtn">چوونەژوورەوە</button>' +
+      '<button class="btn btn-primary btn-sm" id="navSignupBtn">دروستکردنی ئەکاونت</button>';
+    document.getElementById('navLoginBtn').addEventListener('click', () => openModal('loginModal'));
+    document.getElementById('navSignupBtn').addEventListener('click', () => openModal('signupModal'));
+  }
+}
+
+/* ============ QR Signup ============ */
+function encodeSignupData(name, phone, pass){
+  const data = { n: name, p: phone, h: simpleHash(pass), e: Date.now() + 24 * 3600 * 1000 };
+  return btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+function decodeSignupData(b64){
+  try { return JSON.parse(decodeURIComponent(escape(atob(b64)))); }
+  catch(e){ return null; }
+}
+function buildSignupUrl(b64){
+  const base = location.href.split('?')[0].split('#')[0];
+  return base + '#signup=' + b64;
+}
+function processSignupData(b64){
+  const data = decodeSignupData(b64);
+  if (!data) { toast('داتای تۆمارکردن نادروستە', 'error'); return false; }
+  if (Date.now() > data.e) { toast('لینکەکە بەسەرچووە. تکایە دووبارە تۆماربکەرەوە.', 'error'); return false; }
+  const users = getUsers();
+  if (users.some(u => u.phone === data.p)){
+    const existing = users.find(u => u.phone === data.p);
+    if (existing && existing.pass === data.h){
+      setCurrentUser(existing.name);
+      renderNavAuth(); renderProjects(); updateLeaderboard();
+      toast('بەخێربێیتەوە ' + existing.name, 'success');
+    } else {
+      toast('ئەم ئەکاونتە پێشتر هەیە. تکایە بچۆ ژوورەوە.', 'error');
+    }
+    return false;
+  }
+  if (users.some(u => u.name.toLowerCase() === data.n.toLowerCase())){
+    toast('ئەم ناوە پێشتر بەکارهاتووە', 'error');
+    return false;
+  }
+  users.push({
+    name: data.n, phone: data.p, pass: data.h,
+    hashed: true, created: Date.now(), verified: true
+  });
+  saveUsers(users);
+  setCurrentUser(data.n);
+  renderNavAuth(); renderProjects(); updateLeaderboard(); updateStats();
+  toast('ئەکاونتەکەت دروستکرا! بەخێربێی ' + data.n + ' 🎉', 'gold');
+  return true;
+}
+function showQRModal(name, phone, pass){
+  const b64 = encodeSignupData(name, phone, pass);
+  const url = buildSignupUrl(b64);
+  const container = document.getElementById('qrContainer');
+  container.innerHTML = '';
+  try {
+    new QRCode(container, {
+      text: url, width: 240, height: 240,
+      colorDark: '#000000', colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  } catch(e){
+    container.innerHTML = '<p style="color:#666">کیوئاڕ نەتوانرا دروست بکرێت</p>';
+  }
+  document.getElementById('qrLinkInput').value = url;
+  document.getElementById('qrOpenBtn').onclick = () => {
+    closeModal('qrModal');
+    processSignupData(b64);
+  };
+  openModal('qrModal');
+}
+
+document.getElementById('signupForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('suName').value.trim();
+  const rawPhone = document.getElementById('suPhone').value.trim();
+  const pass = document.getElementById('suPass').value;
+  const msg = document.getElementById('signupMsg');
+  msg.className = 'form-msg'; msg.textContent = '';
+  if (name.length < 2) { msg.className='form-msg error'; msg.textContent='ناوی بەکارهێنەر زۆر کورتە.'; return; }
+  const phone = normalizePhone(rawPhone);
+  if (!phone) { msg.className='form-msg error'; msg.textContent='ژمارە نادروستە. تکایە بە کۆدی وڵات دابنێ، بۆ نموونە +9647501234567'; return; }
+  if (pass.length < 4) { msg.className='form-msg error'; msg.textContent='وشەی نهێنی دەبێت لانیکەم ٤ پیت بێت.'; return; }
+  const users = getUsers();
+  if (users.some(u => u.name.toLowerCase() === name.toLowerCase())){
+    msg.className='form-msg error'; msg.textContent='ئەم ناوە پێشتر بەکارهاتووە.'; return;
+  }
+  if (users.some(u => u.phone === phone)){
+    msg.className='form-msg error'; msg.textContent='ئەم ژمارەیە پێشتر تۆمارکراوە.'; return;
+  }
+  document.getElementById('signupForm').reset();
+  closeModal('signupModal');
+  showQRModal(name, phone, pass);
+});
+
+document.getElementById('qrCopyBtn').addEventListener('click', async () => {
+  const link = document.getElementById('qrLinkInput').value;
+  if (!link) return;
+  const ok = await copyText(link);
+  toast(ok ? 'لینک کۆپی کرا ✅' : 'کۆپی سەرکەوتوو نەبوو', ok ? 'success' : 'error');
+});
+
+function checkSignupFragment(){
+  const hash = location.hash;
+  if (!hash.startsWith('#signup=')) return;
+  const b64 = hash.slice(8);
+  try { history.replaceState({}, '', location.pathname); } catch(e){}
+  processSignupData(b64);
+}
+
+/* ============ Login ============ */
+document.getElementById('loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const id = document.getElementById('liName').value.trim();
+  const pass = document.getElementById('liPass').value;
+  const msg = document.getElementById('loginMsg');
+  msg.className = 'form-msg'; msg.textContent = '';
+  const phoneAttempt = normalizePhone(id);
+  const user = getUsers().find(u =>
+    (u.name.toLowerCase() === id.toLowerCase() ||
+     (phoneAttempt && u.phone === phoneAttempt)) &&
+    verifyPass(pass, u.pass)
+  );
+  if (!user){
+    msg.className='form-msg error';
+    msg.textContent='ناو یان وشەی نهێنی هەڵەیە.';
+    return;
+  }
+  setCurrentUser(user.name);
+  document.getElementById('loginForm').reset();
+  closeModal('loginModal');
+  renderNavAuth(); renderProjects(); updateLeaderboard();
+  toast('بەخێربێیتەوە ' + user.name + ' 👋', 'success');
+});
+
+/* ============ Like & Comment ============ */
+function toggleLike(projectId){
+  const user = getCurrentUser();
+  if (!user) { toast('بۆ لایککردن سەرەتا بچۆ ژوورەوە', 'error'); openModal('loginModal'); return; }
+  const projects = getProjects();
+  const p = projects.find(x => x.id === projectId);
+  if (!p) return;
+  const idx = p.likes.indexOf(user);
+  const was500 = p.likes.length >= 500;
+  if (idx >= 0) {
+    p.likes.splice(idx, 1);
+    toast('لایکەکەت لابرد', 'success');
+  } else {
+    p.likes.push(user);
+    if (!was500 && p.likes.length >= 500) {
+      toast('🎉 ئەم پرۆژەیە گەیشتە ٥٠٠ لایک! خاوەنەکە ١٠٠ خاڵی پێدرا!', 'gold');
+    } else {
+      toast('لایک کرا ❤️', 'success');
+    }
+  }
+  saveProjects(projects);
+  renderProjects(); updateLeaderboard(); renderNavAuth();
+  return true;
+}
+
+function addComment(projectId, text){
+  const user = getCurrentUser();
+  if (!user) return false;
+  if (!text.trim()) return false;
+  const projects = getProjects();
+  const p = projects.find(x => x.id === projectId);
+  if (!p) return false;
+  p.comments.push({ author: user, text: text.trim(), date: Date.now() });
+  saveProjects(projects);
+  return true;
+}
+
+/* ============ Project Form ============ */
+let pendingImage = null;
+const fileInput = document.getElementById('prImage');
+const fileDrop = document.getElementById('fileDrop');
+const fileDropText = document.getElementById('fileDropText');
+const previewImg = document.getElementById('previewImg');
+
+fileInput.addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { toast('تەنها وێنە ڕێگەپێدراوە', 'error'); return; }
+  try {
+    const dataUrl = await resizeImage(file, 900);
+    pendingImage = dataUrl;
+    previewImg.src = dataUrl;
+    previewImg.style.display = 'block';
+    fileDropText.textContent = '✅ وێنە هەڵبژێردرا — کلیک بکە بۆ گۆڕین';
+    fileDrop.classList.add('has-file');
+  } catch(err){ toast('هەڵە لە خوێندنەوەی وێنە', 'error'); }
+});
+
+function resizeImage(file, maxW){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let w = img.width, h = img.height;
+        if (w > maxW){ h = Math.round(h * maxW / w); w = maxW; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById('projectForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const user = getCurrentUser();
+  if (!user) { closeModal('projectModal'); openModal('loginModal'); toast('سەرەتا بچۆ ژوورەوە', 'error'); return; }
+  const title = document.getElementById('prTitle').value.trim();
+  const cat = document.getElementById('prCategory').value;
+  const desc = document.getElementById('prDesc').value.trim();
+  const code = document.getElementById('prCode').value.trim();
+  const msg = document.getElementById('projectMsg');
+  msg.className = 'form-msg'; msg.textContent = '';
+  if (!title || !cat || !desc){ msg.className='form-msg error'; msg.textContent='تکایە هەموو خانەکان پڕبکەرەوە.'; return; }
+  const projects = getProjects();
+  projects.unshift({
+    id: 'p-' + Date.now() + '-' + Math.random().toString(36).slice(2,6),
+    title, description: desc, category: cat,
+    image: pendingImage || CATEGORY_SVG[cat],
+    author: user, date: Date.now(), code: code || '',
+    likes: [], comments: []
+  });
+  saveProjects(projects);
+  document.getElementById('projectForm').reset();
+  pendingImage = null;
+  previewImg.style.display = 'none';
+  previewImg.src = '';
+  fileDropText.textContent = '📷 کلیک بکە یان وێنە ڕابکێشە بۆ ئەپلۆدکردن';
+  fileDrop.classList.remove('has-file');
+  closeModal('projectModal');
+  renderProjects(); updateStats(); updateLeaderboard(); renderNavAuth();
+  const newPts = getUserPoints(user);
+  if (newPts >= WINNER_THRESHOLD) {
+    toast('🎉 پیرۆزە! بە ' + newPts + ' خاڵ گەیشتیتە دیاری!', 'gold');
+  } else {
+    toast('پرۆژە بڵاوکرایەوە (+١٠ خاڵ) — کۆی خاڵت: ' + newPts, 'success');
+  }
+});
+
+/* ============ Render Projects ============ */
+let currentFilter = 'all', currentSearch = '';
+document.querySelectorAll('.filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.getAttribute('data-cat');
+    renderProjects();
+  });
+});
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  currentSearch = e.target.value.trim().toLowerCase();
+  renderProjects();
+});
+
+function renderProjects(){
+  const grid = document.getElementById('projectsGrid');
+  const empty = document.getElementById('emptyState');
+  const user = getCurrentUser();
+  const all = getProjects();
+  let list = all.filter(p => currentFilter === 'all' || p.category === currentFilter);
+  if (currentSearch){
+    list = list.filter(p =>
+      p.title.toLowerCase().includes(currentSearch) ||
+      p.description.toLowerCase().includes(currentSearch) ||
+      p.author.toLowerCase().includes(currentSearch));
+  }
+  if (list.length === 0){
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.innerHTML = list.map(p => {
+    const isOwner = user && p.author === user;
+    const isLiked = user && p.likes.includes(user);
+    const initial = p.author.trim().charAt(0).toUpperCase();
+    const hasCode = p.code && p.code.trim().length > 0;
+    const likeCount = p.likes.length;
+    const commentCount = p.comments.length;
+    return '<article class="project-card" data-id="' + p.id + '">' +
+      '<div class="project-img" data-open="' + p.id + '">' +
+        '<img src="' + p.image + '" alt="' + escapeHtml(p.title) + '" loading="lazy" onerror="this.style.display=\'none\'" />' +
+        '<span class="project-cat-badge">' + (CATEGORY_LABEL[p.category] || p.category) + '</span>' +
+        (isOwner ? '<button class="project-del" data-del="' + p.id + '" title="سڕینەوە">🗑</button>' : '') +
+        (hasCode ? '<span class="project-code-tag">💻 کۆد هەیە</span>' : '') +
+      '</div>' +
+      '<div class="project-body" data-open="' + p.id + '">' +
+        '<h3>' + escapeHtml(p.title) + '</h3>' +
+        '<p>' + escapeHtml(p.description) + '</p>' +
+        '<div class="project-meta">' +
+          '<div class="author-mini"><div class="author-avatar-sm">' + escapeHtml(initial) + '</div><span>' + escapeHtml(p.author) + '</span></div>' +
+          '<span>' + formatDate(p.date) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="project-actions">' +
+        '<button class="action-btn like-btn' + (isLiked ? ' liked' : '') + '" data-like="' + p.id + '">' +
+          '<span class="heart">' + (isLiked ? '❤️' : '🤍') + '</span>' +
+          '<span>' + likeCount + '</span>' +
+        '</button>' +
+        '<button class="action-btn comment-btn" data-comment="' + p.id + '">💬 ' + commentCount + '</button>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+
+  grid.querySelectorAll('[data-open]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('[data-del]') || e.target.closest('[data-like]') || e.target.closest('[data-comment]')) return;
+      openDetail(el.getAttribute('data-open'));
+    });
+  });
+  grid.querySelectorAll('[data-del]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.getAttribute('data-del');
+      if (!confirm('دڵنیایت لە سڕینەوەی ئەم پرۆژەیە؟')) return;
+      saveProjects(getProjects().filter(p => p.id !== id));
+      renderProjects(); updateStats(); updateLeaderboard(); renderNavAuth();
+      toast('پرۆژە سڕایەوە', 'success');
+    });
+  });
+  grid.querySelectorAll('[data-like]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleLike(btn.getAttribute('data-like'));
+    });
+  });
+  grid.querySelectorAll('[data-comment]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openDetail(btn.getAttribute('data-comment'));
+      setTimeout(() => {
+        const cf = document.getElementById('commentText');
+        if (cf) cf.focus();
+      }, 400);
+    });
+  });
+}
+
+/* ============ Detail Modal ============ */
+function openDetail(id){
+  const p = getProjects().find(x => x.id === id);
+  if (!p) return;
+  const user = getCurrentUser();
+  const isLiked = user && p.likes.includes(user);
+  const hasCode = p.code && p.code.trim().length > 0;
+
+  const codeHtml = hasCode
+    ? '<div class="code-wrap"><div class="code-head"><div class="code-head-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">' + escapeHtml(detectLang(p.code)) + '</span></div><button class="copy-btn" id="copyCodeBtn">📋 کۆپی</button></div><div class="code-body"><pre>' + highlightCode(p.code) + '</pre></div></div>'
+    : '<div class="code-wrap"><div class="code-head"><div class="code-head-left"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-lang">code</span></div></div><div class="code-empty">کۆد بۆ ئەم پرۆژەیە دانەنراوە.</div></div>';
+
+  const commentsHtml = p.comments.length > 0
+    ? p.comments.map(c =>
+        '<div class="comment-item">' +
+          '<div class="comment-head">' +
+            '<div class="comment-avatar">' + escapeHtml(c.author.trim().charAt(0).toUpperCase()) + '</div>' +
+            '<div class="comment-author">' + escapeHtml(c.author) + '</div>' +
+            '<div class="comment-date">' + formatTime(c.date) + '</div>' +
+          '</div>' +
+          '<div class="comment-text">' + escapeHtml(c.text) + '</div>' +
+        '</div>'
+      ).join('')
+    : '<div class="no-comments">هێشتا هیچ کۆمێنتێک نییە — یەکەم کەس بە!</div>';
+
+  const commentFormHtml = user
+    ? '<form class="comment-form" id="commentForm">' +
+        '<textarea id="commentText" placeholder="کۆمێنتەکەت بنووسە..." maxlength="500"></textarea>' +
+        '<button type="submit">ناردنی کۆمێنت</button>' +
+      '</form>'
+    : '<div class="comment-login-msg">بۆ نووسینی کۆمێنت <a data-open="loginModal" data-close-current="detailModal">بچۆ ژوورەوە</a> یان <a data-open="signupModal" data-close-current="detailModal">ئەکاونت دروست بکە</a>.</div>';
+
+  document.getElementById('detailContent').innerHTML =
+    '<div class="detail-hero"><img src="' + p.image + '" alt="' + escapeHtml(p.title) + '" onerror="this.style.display=\'none\'" /></div>' +
+    '<h2 class="detail-title">' + escapeHtml(p.title) + '</h2>' +
+    '<div class="detail-meta-row">' +
+      '<span class="detail-chip">' + (CATEGORY_LABEL[p.category] || p.category) + '</span>' +
+      '<span>👤 ' + escapeHtml(p.author) + '</span>' +
+      '<span>📅 ' + formatDate(p.date) + '</span>' +
+    '</div>' +
+    '<div class="detail-actions">' +
+      '<button class="action-btn like-btn' + (isLiked ? ' liked' : '') + '" id="detailLikeBtn">' +
+        '<span class="heart">' + (isLiked ? '❤️' : '🤍') + '</span>' +
+        '<span id="detailLikeCount">' + p.likes.length + ' لایک</span>' +
+      '</button>' +
+      '<button class="action-btn comment-btn" onclick="document.getElementById(\'commentText\') && document.getElementById(\'commentText\').focus()">' +
+        '💬 ' + p.comments.length + ' کۆمێنت' +
+      '</button>' +
+    '</div>' +
+    '<div class="detail-desc">' + escapeHtml(p.description) + '</div>' +
+    '<div class="detail-section-title"><span class="dot"></span> کۆدی پرۆژە</div>' + codeHtml +
+    '<div class="comments-section">' +
+      '<h3>💬 کۆمێنتەکان <span class="count">' + p.comments.length + '</span></h3>' +
+      '<div class="comment-list" id="commentList">' + commentsHtml + '</div>' +
+      commentFormHtml +
+    '</div>';
+
+  openModal('detailModal');
+
+  if (hasCode){
+    document.getElementById('copyCodeBtn').addEventListener('click', async () => {
+      const ok = await copyText(p.code);
+      if (ok){
+        const b = document.getElementById('copyCodeBtn');
+        b.classList.add('copied'); b.textContent = '✅ کۆپی کرا';
+        toast('کۆدەکە کۆپی کرا', 'success');
+        setTimeout(() => { b.classList.remove('copied'); b.textContent = '📋 کۆپی'; }, 2000);
+      } else toast('کۆپیکردن سەرکەوتوو نەبوو', 'error');
+    });
+  }
+
+  const likeBtn = document.getElementById('detailLikeBtn');
+  if (likeBtn) {
+    likeBtn.addEventListener('click', () => {
+      toggleLike(p.id);
+      const fresh = getProjects().find(x => x.id === p.id);
+      const liked = user && fresh.likes.includes(user);
+      likeBtn.classList.toggle('liked', liked);
+      likeBtn.querySelector('.heart').textContent = liked ? '❤️' : '🤍';
+      document.getElementById('detailLikeCount').textContent = fresh.likes.length + ' لایک';
+    });
+  }
+
+  const cform = document.getElementById('commentForm');
+  if (cform) {
+    cform.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const txt = document.getElementById('commentText').value;
+      if (!txt.trim()) { toast('تکایە کۆمێنتێک بنووسە', 'error'); return; }
+      if (addComment(p.id, txt)) {
+        toast('کۆمێنتەکەت زیادکرا 💬', 'success');
+        const scrollTop = document.querySelector('#detailModal .modal-card').scrollTop;
+        openDetail(p.id);
+        setTimeout(() => {
+          document.querySelector('#detailModal .modal-card').scrollTop = scrollTop + 200;
+        }, 50);
+      }
+    });
+  }
+}
+function detectLang(code){
+  const c = code.toLowerCase();
+  if (c.includes('#include') || c.includes('void setup')) return 'Arduino / C++';
+  if (c.includes('def ') || c.includes('import ')) return 'Python';
+  if (c.includes('function ')) return 'JavaScript';
+  if (c.includes('sudo ') || c.includes('apt ')) return 'Shell';
+  return 'Code';
+}
+
+/* ============ Stats ============ */
+function updateStats(){
+  document.getElementById('statProjects').textContent = getProjects().length;
+  document.getElementById('statUsers').textContent = getUsers().length;
+}
+
+/* ============ Navbar ============ */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+document.getElementById('menuBtn').addEventListener('click', () => {
+  const nl = document.getElementById('navLinks');
+  nl.classList.toggle('open');
+  document.getElementById('menuBtn').textContent = nl.classList.contains('open') ? '✕' : '☰';
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('menuBtn').textContent = '☰';
+  });
+});
+
+/* ============ Hero Buttons ============ */
+document.getElementById('heroSignupBtn').addEventListener('click', () => {
+  if (getCurrentUser()) toast('تۆ پێشتر چوویتە ژوورەوە 👌', 'success');
+  else openModal('signupModal');
+});
+document.getElementById('heroAddBtn').addEventListener('click', () => {
+  if (!getCurrentUser()) { openModal('signupModal'); return; }
+  openModal('projectModal');
+});
+document.getElementById('emptyAddBtn').addEventListener('click', () => {
+  if (!getCurrentUser()) { openModal('signupModal'); return; }
+  openModal('projectModal');
+});
+
+/* ============ Init ============ */
+checkSignupFragment();
+renderNavAuth();
+renderProjects();
+updateStats();
+updateLeaderboard();
+</script>
+</body>
+</html>
